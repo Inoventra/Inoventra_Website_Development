@@ -9,6 +9,7 @@ import YoutubeIcon from "../icons/YoutubeIcon";
 import TiktokIcon from "../icons/TiktokIcon";
 import EmailAtIcon from "../icons/EmailAtIcon";
 import PhoneNoIcon from "../icons/PhoneNoIcon";
+import Image from "next/image";
 
 interface FooterLinkProps {
   href: string;
@@ -103,11 +104,12 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-navy-800 text-white-250 lg:mx-4 lg:mb-4">
+    <footer className="bg-teal-blue text-white-250">
       <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 lg:grid-cols-12">
         {/* Brand and CTA */}
         <div className="lg:col-span-4 flex flex-col gap-1 ">
-          Inoventra
+          <Image src="/images/icon.PNG" alt="" width={40} height={40} />
+
           <p className="text-sm text-white-300 ">
             Your partner for visibility, efficiency, and <br />
             sustainable growth in the digital age.

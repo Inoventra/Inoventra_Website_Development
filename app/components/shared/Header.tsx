@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import PlusIcon from "../icons/PlusIcon";
 import HamburgerIcon from "../icons/Hamburger";
+import Image from "next/image";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -132,7 +133,7 @@ const Header = () => {
               isCareer ? "text-white-250" : "text-navy-800"
             }  pr-8 tracking-wide`}
           >
-            Inoventra
+            <Image src="/images/icon.PNG" alt="" width={30} height={30} />
           </Link>
 
           <div className="hidden lg:flex gap-4 items-center">
