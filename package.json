@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "framer-motion": "^12.23.24",
     "next": "15.4.6",
     "nextjs-toploader": "^3.8.16",
     "react": "19.1.0",

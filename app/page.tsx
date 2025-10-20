@@ -90,7 +90,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="">
+    <main className="bg-dark">
       <HomeIndex />
     </main>
   );

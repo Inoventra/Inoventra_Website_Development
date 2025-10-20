@@ -1,11 +1,7 @@
 @import "tailwindcss";
 
 
-
-
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -15,21 +11,7 @@ body {
   --color-navy-150: #5f6471;
   --color-navy-200: #222f4b;
 
-  --color-purple-dark: #240d42;
-  --color-purple-vibrant: #5d2d9b;
-  --color-teal-blue: #1c7e9a;
-  --color-blue-light: #74d7f5;
-  --color-white: #ffffff;
-
-  --gradient-inoventra: linear-gradient(to right, var(--color-purple-vibrant), var(--color-teal-blue));
-  --gradient-inoventra-light: linear-gradient(to right, var(--color-purple-vibrant), var(--color-blue-light));
-}
-
-:root {
-  --color-navy-50: #afb2b8;
-  --color-navy-100: #878b94;
-  --color-navy-150: #5f6471;
-  --color-navy-200: #222f4b;
+  --color-dark: #0A0914;
 
   --color-purple-dark: #240d42;
   --color-purple-vibrant: #5d2d9b;
@@ -40,3 +22,5 @@ body {
   --gradient-inoventra: linear-gradient(to right, var(--color-purple-vibrant), var(--color-teal-blue));
   --gradient-inoventra-light: linear-gradient(to right, var(--color-purple-vibrant), var(--color-blue-light));
 }
+
+:root {}

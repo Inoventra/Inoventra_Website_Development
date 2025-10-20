@@ -17,10 +17,7 @@ interface FooterLinkProps {
 }
 
 const FooterLink = ({ href, text }: FooterLinkProps) => (
-  <Link
-    href={href}
-    className="text-base text-white-300 hover:text-white transition-colors"
-  >
+  <Link href={href} className="text-base text-white transition-colors">
     {text}
   </Link>
 );
@@ -34,7 +31,7 @@ const ServicesLink = ({
 }) => (
   <a
     onClick={onClick}
-    className="text-base cursor-pointer text-white-300 hover:text-white transition-colors"
+    className="text-base cursor-pointer text-white hover:text-white transition-colors"
   >
     {text}
   </a>
@@ -104,20 +101,20 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-teal-blue text-white-250">
+    <footer className="bg-purple-dark text-white">
       <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 lg:grid-cols-12">
         {/* Brand and CTA */}
         <div className="lg:col-span-4 flex flex-col gap-1 ">
           <Image src="/images/icon.PNG" alt="" width={40} height={40} />
 
-          <p className="text-sm text-white-300 ">
+          <p className="text-sm text-white ">
             Your partner for visibility, efficiency, and <br />
             sustainable growth in the digital age.
           </p>
           <div className="flex flex-col gap-4 mt-6">
             <div className="flex items-center gap-3">
               <EmailAtIcon />
-              <a className="text-white-250 underline" href={`mailto:inoventea`}>
+              <a className="text-white underline" href={`mailto:inoventea`}>
                 inoventra
               </a>
             </div>
@@ -167,7 +164,7 @@ const Footer = () => {
             <FooterLink href="/contact-us" text="Contact Us" />
             <FooterLink href="/schedule" text="Schedule A Call" />
             <a
-              className="text-base cursor-pointer text-white-300 hover:text-white transition-colors"
+              className="text-base cursor-pointer text-white hover:text-white transition-colors"
               onClick={handleClick}
             >
               FAQs

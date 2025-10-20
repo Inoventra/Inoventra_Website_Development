@@ -27,31 +27,23 @@ const Header = () => {
     mobile?: boolean;
     onLinkClick?: () => void;
   }) => {
-    const isCareer = pathname === "/career" || pathname === "/career/";
     const isActive =
       text === "Services"
         ? false
         : pathname === href || pathname === href + "/";
 
-    const activeClass = isActive
-      ? `text-white ${isCareer ? "lg:text-white-250" : "lg:text-navy-800"} `
-      : `text-navy-100 ${
-          isCareer ? "hover:text-white-250" : "hover:text-navy-800"
-        } `;
+    const activeClass = isActive ? `text-blue-light  ` : `text-white `;
     const baseClass = mobile
-      ? "block py-2 text-navy-100 hover:text-white-250"
-      : "";
+      ? "block py-2 text-white hover:text-blue-light"
+      : "hover:text-blue-light";
 
-    // Handle Services link specially for home page scrolling
     const handleClick = (e: React.MouseEvent) => {
       if (text === "Services") {
         e.preventDefault();
 
         if (pathname === "/") {
-          // On home page, scroll to services section
           const servicesSection = document.getElementById("services");
           if (servicesSection) {
-            // Calculate header height and add offset
             const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
             const elementTop = servicesSection.offsetTop - headerHeight;
 
@@ -61,14 +53,11 @@ const Header = () => {
             });
           }
         } else {
-          // Navigate to home page first, then scroll to services
           router.push("/");
-          // Store the intent to scroll to services
           sessionStorage.setItem("scrollToServices", "true");
         }
       }
 
-      // Close mobile menu if this is a mobile link
       if (mobile && onLinkClick) {
         onLinkClick();
       }
@@ -78,7 +67,7 @@ const Header = () => {
       <Link
         href={href}
         onClick={handleClick}
-        className={`${baseClass} ${activeClass} font-normal whitespace-nowrap text-sm transition-colors`}
+        className={`${baseClass} ${activeClass} font-semibold whitespace-nowrap text-sm transition-colors`}
       >
         {text}
       </Link>
@@ -119,14 +108,12 @@ const Header = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50  ${
-        isCareer ? "bg-navy-800" : "bg-transparent border-b border-white/20"
-      } backdrop-blur-md  transition-shadow duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50  bg-transparent border-b border-white/2 backdrop-blur-md  transition-shadow duration-300 ${
         isScrolled ? "shadow-md" : "shadow-none"
       }`}
     >
-      <div className="container mx-auto px-4 py-6 lg:py-8 flex justify-between items-center">
-        <div className="flex gap-4 items-center">
+      <div className="container mx-auto px-4 py-6 lg:py-8 flex items-center">
+        <div className="flex gap-4 items-center justify-between w-full">
           <Link
             href="/"
             className={`text-xl font-bold ${
@@ -146,10 +133,14 @@ const Header = () => {
               />
             ))}
           </div>
+
+          <button className="hidden md:block bg-gradient-to-r from-teal-blue to-purple-dark hover:bg-teal-blue/50 cursor-pointer text-sm text-white font-bold py-2 px-4 rounded-full">
+            Let&apos;s Get Started
+          </button>
         </div>
 
         {/* Mobile Hamburger Menu Button */}
-        <div className="lg:hidden">
+        <div className="lg:hidden ml-4">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="text-gray-500 hover:text-slate-600 focus:outline-none"
@@ -159,9 +150,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <div className="lg:hidden">
-        {/* Backdrop */}
         <div
           onClick={() => setIsMobileMenuOpen(false)}
           className={`${
@@ -173,7 +162,7 @@ const Header = () => {
 
         {/* Slide-in Panel */}
         <div
-          className={`fixed h-screen top-0 right-0 w-[70vw] max-w-[360px] bg-navy-800 border-l border-white/10 transform transition-transform duration-300 ease-out ${
+          className={`fixed h-screen top-0 right-0 w-[70vw] max-w-[360px] bg-purple-dark border-l border-white/10 transform transition-transform duration-300 ease-out ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -189,14 +178,11 @@ const Header = () => {
                 <PlusIcon color="#fff" />
               </span>
             </button>
-            <div className="w-fit">{/* <ThemeToggle /> */}</div>
             <Link
               href="/"
-              className={`text-xl w-fit font-bold pt-8 ${
-                isCareer ? "text-white-250" : "text-navy-800"
-              }  pr-8 tracking-wide`}
+              className={`text-xl w-fit font-bold pt-8  pr-8 tracking-wide`}
             >
-              Inoventra
+              <Image src="/images/icon.PNG" alt="" width={30} height={30} />
             </Link>
             <div className="grid gap-4 pt-8">
               {links.map((navL) => (
@@ -209,6 +195,9 @@ const Header = () => {
                   onLinkClick={() => setIsMobileMenuOpen(false)}
                 />
               ))}
+              <button className=" md:hidden bg-gradient-to-r from-teal-blue to-purple-dark hover:bg-teal-blue/50 cursor-pointer text-sm text-white font-bold py-2 px-4 rounded-full">
+                Let&apos;s Get Started
+              </button>
             </div>
           </div>
         </div>
