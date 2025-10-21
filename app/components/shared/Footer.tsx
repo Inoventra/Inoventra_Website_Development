@@ -115,7 +115,7 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <EmailAtIcon />
               <a className="text-white underline" href={`mailto:inoventea`}>
-                inoventra
+                Inoventra
               </a>
             </div>
 
