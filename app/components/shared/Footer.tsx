@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import FacebookIcon from "../icons/FacebookIcon";
 import LinkedInIcon from "../icons/LinkedInIcon";
 import InstagramIcon from "../icons/InstagramIcon";
@@ -11,17 +10,6 @@ import EmailAtIcon from "../icons/EmailAtIcon";
 import PhoneNoIcon from "../icons/PhoneNoIcon";
 import Image from "next/image";
 
-interface FooterLinkProps {
-  href: string;
-  text: string;
-}
-
-const FooterLink = ({ href, text }: FooterLinkProps) => (
-  <Link href={href} className="text-base text-white transition-colors">
-    {text}
-  </Link>
-);
-
 const ServicesLink = ({
   onClick,
   text,
@@ -31,7 +19,7 @@ const ServicesLink = ({
 }) => (
   <a
     onClick={onClick}
-    className="text-base cursor-pointer text-white hover:text-white transition-colors"
+    className="text-base text-white hover:text-white transition-colors"
   >
     {text}
   </a>
@@ -61,27 +49,6 @@ const Footer = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-
-    if (pathname === "/contact-us") {
-      const servicesSection = document.getElementById("faq");
-      if (servicesSection) {
-        const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
-        const elementTop = servicesSection.offsetTop - headerHeight;
-
-        window.scrollTo({
-          top: elementTop,
-          behavior: "smooth",
-        });
-      }
-    } else {
-      router.push("/contact-us");
-      // Store the intent to scroll to services
-      sessionStorage.setItem("scrollToFaq", "true");
-    }
-  };
-
   const handleService = () => {
     if (pathname === "/") {
       const servicesSection = document.getElementById("services");
@@ -101,10 +68,10 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-purple-dark text-white">
+    <footer className="bg-dark text-white">
       <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 lg:grid-cols-12">
         {/* Brand and CTA */}
-        <div className="lg:col-span-4 flex flex-col gap-1 ">
+        <div className="lg:col-span-6 flex flex-col gap-1 ">
           <Image src="/images/icon.PNG" alt="" width={40} height={40} />
 
           <p className="text-sm text-white ">
@@ -121,14 +88,18 @@ const Footer = () => {
 
             <div className="flex items-center gap-3">
               <PhoneNoIcon />
-              <p>+234 7067 972 969</p>
+              <p>Nigeria: +234 902 ++++</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <PhoneNoIcon />
+              <p>US: +1 (267) ++++</p>
             </div>
           </div>
         </div>
 
         {/* Services */}
-        <div className="lg:col-span-4 grid gap-4">
-          <h4 className="text-xl">Services</h4>
+        <div className="lg:col-span-6 grid gap-4">
+          <h4 className="text-xl font-bold">Services</h4>
           <div className="grid gap-4">
             <ServicesLink
               onClick={handleService}
@@ -151,24 +122,6 @@ const Footer = () => {
               text="Data Analytics & Business Intelligence"
             />
             <ServicesLink onClick={handleService} text="Web Development" />
-          </div>
-        </div>
-
-        {/* Company */}
-        <div className="lg:col-span-4 grid gap-4">
-          <h4 className="text-xl">Company</h4>
-          <div className="grid gap-4">
-            <FooterLink href="/" text="Home" />
-            <FooterLink href="/about" text="About" />
-            <FooterLink href="/career" text="Career" />
-            <FooterLink href="/contact-us" text="Contact Us" />
-            <FooterLink href="/schedule" text="Schedule A Call" />
-            <a
-              className="text-base cursor-pointer text-white hover:text-white transition-colors"
-              onClick={handleClick}
-            >
-              FAQs
-            </a>
           </div>
         </div>
       </div>

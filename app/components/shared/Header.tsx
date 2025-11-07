@@ -95,8 +95,8 @@ const Header = () => {
       scrollToServices: true,
     },
     {
-      name: "WHY QUAILONE",
-      href: "/why-quailone",
+      name: "WHY Inoventra",
+      href: "/why-inoventra",
     },
     {
       name: "CASE STUDIES",

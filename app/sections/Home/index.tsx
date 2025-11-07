@@ -5,6 +5,8 @@ import Services from "./Services";
 import Vision from "./Vision";
 import VisionNext from "./VisionNext";
 import WhyPartner from "./WhyPartner";
+import CaseStudy from "./CaseStudy";
+import GetInTouch from "./GetInTouch";
 
 const HomeIndex = () => {
   return (
@@ -15,6 +17,8 @@ const HomeIndex = () => {
       <Vision />
       <VisionNext />
       <WhyPartner />
+      <CaseStudy />
+      <GetInTouch />
     </section>
   );
 };
