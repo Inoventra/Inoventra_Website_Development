@@ -1,20 +1,20 @@
 import React from "react";
 import HeroSection from "./HeroSection";
-import ServicesSection from "./ServicesSection";
-import ClientsSection from "./ClientsSection";
-import AIHighlightSection from "./AIHighlightSection";
-import CompanySection from "./CompanySection";
-import CTABanner from "./CTABanner";
+import ValuesMarquee from "./ValuesMarquee";
+import Services from "./Services";
+import Vision from "./Vision";
+import VisionNext from "./VisionNext";
+import WhyPartner from "./WhyPartner";
 
 const HomeIndex = () => {
   return (
     <section>
       <HeroSection />
-      <ServicesSection />
-      <ClientsSection />
-      <AIHighlightSection />
-      <CompanySection />
-      <CTABanner />
+      <ValuesMarquee />
+      <Services />
+      <Vision />
+      <VisionNext />
+      <WhyPartner />
     </section>
   );
 };

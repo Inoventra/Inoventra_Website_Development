@@ -5,218 +5,144 @@ import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <div className="relative min-h-screen  overflow-hidden">
-      {/* Grid Background Pattern */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="grid-background"></div>
+    <section className="relative min-h-[92vh] overflow-hidden">
+      <div className="absolute inset-0">
+        <div className="pointer-events-none absolute left-[-80px] top-32 h-40 w-40 rounded-full border border-white/20 [background:radial-gradient(transparent,transparent_55%,rgba(255,255,255,0.06)_56%)]" />
+        <div className="pointer-events-none absolute right-[-80px] bottom-24 h-44 w-44 rounded-full border border-white/20 [background:radial-gradient(transparent,transparent_55%,rgba(255,255,255,0.06)_56%)]" />
       </div>
 
-      {/* Main Content Container */}
-      <div className="relative z-10 flex items-center min-h-screen px-8 lg:px-16">
-        {/* Left Side - Text Content */}
-        <motion.div
-          className="flex-1 max-w-2xl"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-          variants={{
-            hidden: { opacity: 0, y: 24 },
-            show: {
-              opacity: 1,
-              y: 0,
-              transition: {
-                type: "spring",
-                stiffness: 80,
-                damping: 18,
-                staggerChildren: 0.15,
-              },
-            },
-          }}
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 pt-28 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-4 text-[34px] leading-tight text-white sm:text-[44px] lg:text-[64px]"
         >
-          <motion.h1
-            className="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6"
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              show: { opacity: 1, y: 0 },
-            }}
-          >
-            Let&apos;s make your product and team a success
-          </motion.h1>
+          <span className="bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark bg-clip-text font-extrabold text-transparent">
+            Taking Businesses
+          </span>{" "}
+          <span className="font-extrabold">from</span>
+          <br />
+          <span className="relative inline-block font-extrabold text-white">
+            Zero to One
+            <span className="pointer-events-none absolute -bottom-2 left-0 right-0 mx-auto h-[10px] w-[96%] max-w-[520px] bg-gradient-to-r from-blue-light via-purple-dark to-teal-blue opacity-90 blur-[1px]" />
+            <svg
+              className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2"
+              width="480"
+              height="24"
+              viewBox="0 0 480 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2 12 C140 30 340 -6 478 12"
+                stroke="url(#g)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <defs>
+                <linearGradient
+                  id="g"
+                  x1="0"
+                  y1="0"
+                  x2="480"
+                  y2="0"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#1c7e9a" />
+                  <stop offset="0.5" stopColor="#74d7f5" />
+                  <stop offset="1" stopColor="#240d42" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+        </motion.h1>
 
-          <motion.p
-            className="text-lg text-white mb-8 leading-relaxed"
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0 },
-            }}
-          >
-            Inoventra is your expert partner for product design and development.
-            We help our clients lead the way through better products, faster
-            teams, and stronger growth.
-          </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
+          className="mx-auto mb-8 max-w-3xl text-base text-white/70 sm:text-lg"
+        >
+          Your complete transformation partner: from ideation to market
+          domination. We turn visionary ideas into industry-leading businesses.
+        </motion.p>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-gradient-to-r from-teal-blue to-purple-dark hover:bg-teal-blue/50 text-white px-8 py-3 rounded-lg font-semibold text-lg transition-colors"
-          >
-            Let&apos;s talk
-          </motion.button>
-        </motion.div>
+        <motion.a
+          href="#services"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.4 }}
+          className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-black hover:opacity-90"
+        >
+          Start Your Journey
+        </motion.a>
 
-        {/* Right Side - Abstract Graphics */}
-        <div className="flex-1 relative h-screen hidden md:flex items-center justify-center">
-          <motion.svg
-            width="100%"
-            height="100%"
-            viewBox="0 0 600 600"
-            className="absolute inset-0"
-            preserveAspectRatio="xMidYMid meet"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2 }}
+        <div className="relative mt-16 hidden w-full justify-center md:flex">
+          <svg
+            width="520"
+            height="420"
+            viewBox="0 0 520 420"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="opacity-90"
           >
-            {/* Main Network Lines */}
             <defs>
-              <filter id="glow">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-                <feMerge>
-                  <feMergeNode in="coloredBlur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
+              <radialGradient id="node" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.15" />
+              </radialGradient>
+              <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#74d7f5" />
+                <stop offset="50%" stopColor="#240d42" />
+                <stop offset="100%" stopColor="#1c7e9a" />
+              </linearGradient>
             </defs>
-
-            {/* Horizontal line with diamond */}
-            <line
-              x1="50"
-              y1="200"
-              x2="300"
-              y2="200"
-              stroke="#74d7f5"
-              strokeWidth="3"
-            />
-            <polygon
-              points="300,190 310,200 300,210 290,200"
-              fill="#74d7f5"
-              stroke="white"
-              strokeWidth="2"
-            />
-
-            {/* Vertical line with circle */}
-            <line
-              x1="400"
-              y1="100"
-              x2="400"
-              y2="300"
-              stroke="#74d7f5"
-              strokeWidth="3"
+            <circle
+              cx="260"
+              cy="220"
+              r="150"
+              stroke="#240d42"
+              strokeOpacity="0.5"
             />
             <circle
-              cx="400"
-              cy="200"
-              r="8"
-              fill="#74d7f5"
-              filter="url(#glow)"
+              cx="260"
+              cy="220"
+              r="110"
+              stroke="#1c7e9a"
+              strokeOpacity="0.35"
             />
-
-            {/* Curved line */}
+            <circle
+              cx="260"
+              cy="220"
+              r="70"
+              stroke="#74d7f5"
+              strokeOpacity="0.2"
+            />
             <path
-              d="M 150 150 Q 250 100 350 150"
-              stroke="#74d7f5"
-              strokeWidth="3"
+              d="M160 220 C200 120 320 120 360 220"
+              stroke="url(#arc)"
+              strokeWidth="6"
               fill="none"
-              strokeDasharray="5,5"
-            />
-
-            {/* Wavy line */}
-            <path
-              d="M 200 250 Q 250 200 300 250 Q 350 300 400 250"
-              stroke="#74d7f5"
-              strokeWidth="3"
-              fill="none"
-            />
-
-            {/* Diagonal lines */}
-            <line
-              x1="100"
-              y1="350"
-              x2="200"
-              y2="250"
-              stroke="#74d7f5"
-              strokeWidth="2"
-              strokeDasharray="3,3"
-            />
-            <line
-              x1="500"
-              y1="150"
-              x2="450"
-              y2="200"
-              stroke="#74d7f5"
-              strokeWidth="2"
-            />
-
-            {/* Additional shapes */}
-            <circle
-              cx="150"
-              cy="150"
-              r="6"
-              fill="#74d7f5"
-              filter="url(#glow)"
             />
             <circle
-              cx="350"
-              cy="300"
-              r="4"
-              fill="white"
-              stroke="#74d7f5"
-              strokeWidth="2"
+              cx="260"
+              cy="220"
+              r="22"
+              fill="url(#node)"
+              stroke="#0518e621"
             />
-            <rect
-              x="250"
-              y="350"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="white"
-              strokeWidth="2"
-            />
-
-            {/* Arrow indicators */}
-            <polygon points="50,195 50,205 40,200" fill="#74d7f5" />
-            <polygon points="450,195 450,205 460,200" fill="#74d7f5" />
-            <polygon points="400,95 400,85 410,90" fill="#74d7f5" />
-          </motion.svg>
-
-          {/* Summit Callout */}
-          <motion.div
-            className="hidden lg:flex absolute bottom-20 right-20 transform rotate-[-15deg]"
-            initial={{ opacity: 0, scale: 0.8, rotate: -15 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{
-              type: "spring",
-              stiffness: 80,
-              damping: 12,
-              delay: 0.3,
-            }}
-          >
-            <div className="relative">
-              <div className="w-48 h-48 rounded-full border-2 border-gray-400 flex items-center justify-center bg-gradient-to-r from-teal-blue to-purple-dark">
-                {/* <div className="text-center text-white text-sm font-medium px-4">
-                  <div>Don&apos;t miss</div>
-                  <div>Inoventra</div>
-                  <div>Open Summit!</div>
-                </div> */}
-              </div>
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
-                <div className="w-0 h-0 border-l-4 border-r-4 border-t-8 border-transparent border-t-teal-500"></div>
-              </div>
-            </div>
-          </motion.div>
+            <g fill="url(#node)" stroke="#ffffff22">
+              <circle cx="200" cy="290" r="16" />
+              <circle cx="320" cy="290" r="16" />
+              <circle cx="190" cy="170" r="12" />
+              <circle cx="330" cy="160" r="12" />
+              <circle cx="260" cy="120" r="10" />
+            </g>
+          </svg>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

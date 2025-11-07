@@ -23,4 +23,38 @@ body {
   --gradient-inoventra-light: linear-gradient(to right, var(--color-purple-vibrant), var(--color-blue-light));
 }
 
-:root {}
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}

@@ -20,25 +20,26 @@ const Header = () => {
     pathname,
     mobile = false,
     onLinkClick,
+    scrollToServices = false,
   }: {
     href: string;
     text: string;
     pathname: string;
     mobile?: boolean;
     onLinkClick?: () => void;
+    scrollToServices?: boolean;
   }) => {
-    const isActive =
-      text === "Services"
-        ? false
-        : pathname === href || pathname === href + "/";
+    const isActive = scrollToServices
+      ? false
+      : pathname === href || pathname === href + "/";
 
-    const activeClass = isActive ? `text-blue-light  ` : `text-white `;
+    const activeClass = isActive ? `text-white  ` : `text-white/50 `;
     const baseClass = mobile
-      ? "block py-2 text-white hover:text-blue-light"
-      : "hover:text-blue-light";
+      ? "block py-2 text-white/50 hover:text-white"
+      : "hover:text-white";
 
     const handleClick = (e: React.MouseEvent) => {
-      if (text === "Services") {
+      if (scrollToServices) {
         e.preventDefault();
 
         if (pathname === "/") {
@@ -67,7 +68,7 @@ const Header = () => {
       <Link
         href={href}
         onClick={handleClick}
-        className={`${baseClass} ${activeClass} font-semibold whitespace-nowrap text-sm transition-colors`}
+        className={`${baseClass} ${activeClass} font-semibold whitespace-nowrap text-xs uppercase transition-colors`}
       >
         {text}
       </Link>
@@ -85,24 +86,25 @@ const Header = () => {
 
   const links = [
     {
-      name: "Home",
-      href: "/",
-    },
-    {
-      name: "About",
+      name: "ABOUT US",
       href: "/about",
     },
     {
-      name: "Services",
+      name: "SERVICES",
       href: "/",
+      scrollToServices: true,
     },
     {
-      name: "Career",
-      href: "/career",
+      name: "WHY QUAILONE",
+      href: "/why-quailone",
     },
     {
-      name: "Contact Us",
-      href: "/contact-us",
+      name: "CASE STUDIES",
+      href: "/case-studies",
+    },
+    {
+      name: "EXPLORE OUR SERVICES",
+      href: "/services",
     },
   ];
 
@@ -112,7 +114,7 @@ const Header = () => {
         isScrolled ? "shadow-md" : "shadow-none"
       }`}
     >
-      <div className="container mx-auto px-4 py-6 lg:py-8 flex items-center">
+      <div className="px-4 py-6 lg:py-8 flex items-center">
         <div className="flex gap-4 items-center justify-between w-full">
           <Link
             href="/"
@@ -123,20 +125,26 @@ const Header = () => {
             <Image src="/images/icon.PNG" alt="" width={30} height={30} />
           </Link>
 
-          <div className="hidden lg:flex gap-4 items-center">
+          <div className="hidden lg:flex gap-10 items-center">
             {links.map((navL) => (
               <NavLink
                 key={navL?.name}
                 href={navL.href}
                 text={navL.name}
                 pathname={pathname}
+                scrollToServices={navL.scrollToServices}
               />
             ))}
           </div>
 
-          <button className="hidden md:block bg-gradient-to-r from-teal-blue to-purple-dark hover:bg-teal-blue/50 cursor-pointer text-sm text-white font-bold py-2 px-4 rounded-full">
-            Let&apos;s Get Started
-          </button>
+          <Link
+            href="/contact-us"
+            className="hidden md:inline-flex bg-gradient-to-r from-teal-blue  to-purple-dark p-[1px] transition-transform hover:scale-105"
+          >
+            <span className=" bg-navy-900 px-6 py-2 text-xs font-bold uppercase text-white">
+              Get In Touch
+            </span>
+          </Link>
         </div>
 
         {/* Mobile Hamburger Menu Button */}
@@ -192,12 +200,18 @@ const Header = () => {
                   text={navL.name}
                   pathname={pathname}
                   mobile
+                  scrollToServices={navL.scrollToServices}
                   onLinkClick={() => setIsMobileMenuOpen(false)}
                 />
               ))}
-              <button className=" md:hidden bg-gradient-to-r from-teal-blue to-purple-dark hover:bg-teal-blue/50 cursor-pointer text-sm text-white font-bold py-2 px-4 rounded-full">
-                Let&apos;s Get Started
-              </button>
+              <Link
+                href="/contact-us"
+                className="md:hidden inline-flex bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark p-[1px] rounded-full transition-transform hover:scale-105"
+              >
+                <span className="rounded-full bg-navy-900 px-6 py-2 text-xs font-bold uppercase text-white">
+                  Get In Touch
+                </span>
+              </Link>
             </div>
           </div>
         </div>
