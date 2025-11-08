@@ -23,11 +23,11 @@ const GetInTouch = () => {
       id="contact"
       className="relative overflow-hidden bg-dark py-24 px-6 sm:px-10 lg:px-16"
     >
-      <div className="pointer-events-none absolute inset-0">
+      {/* <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-[-120px] h-96 w-96 -translate-x-1/2 rounded-full bg-gradient-to-br from-teal-blue/40 via-blue-light/40 to-purple-dark/40 blur-[160px]" />
         <div className="absolute left-[12%] bottom-[-120px] h-48 w-48 rounded-full bg-purple-dark/30 blur-3xl" />
         <div className="absolute right-[10%] bottom-[-100px] h-60 w-60 rounded-full bg-teal-blue/30 blur-[120px]" />
-      </div>
+      </div> */}
 
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-16">
         {/* Orb illustration */}

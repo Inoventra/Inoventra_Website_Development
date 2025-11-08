@@ -129,9 +129,12 @@ const Footer = () => {
       <div className="max-w-[1198px] mx-auto px-4">
         <div className="h-px bg-black-200"></div>
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white">
-            © {new Date().getFullYear()} Inoventra. All rights reserved.
-          </p>
+          <div>
+            <p className="text-white">
+              © {new Date().getFullYear()} Inoventra. All rights reserved.
+            </p>
+            <p className="text-white">Designed by @mrchidex</p>
+          </div>
           <div className="flex items-center gap-3">
             <SocialButton
               href="https://www.facebook.com/Inoventra"

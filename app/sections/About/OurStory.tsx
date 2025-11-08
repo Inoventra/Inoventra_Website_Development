@@ -385,7 +385,7 @@ const OurStory = () => {
             {coreBeliefs.map((belief) => (
               <div
                 key={belief}
-                className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#120d1f]/80 px-5 py-4 text-sm text-white/75 shadow-[0_18px_60px_-40px_rgba(0,0,0,0.8)]"
+                className="relative font-semibold overflow-hidden rounded-[18px] border border-white/10 bg-[#120d1f]/80 px-5 py-4 text-sm text-white/75 shadow-[0_18px_60px_-40px_rgba(0,0,0,0.8)]"
               >
                 <span className="pointer-events-none absolute inset-[-1px] rounded-[18px] bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark opacity-20" />
                 <span className="relative z-10">{belief}</span>
@@ -426,7 +426,7 @@ const OurStory = () => {
                 });
               }
             }}
-            className="relative inline-flex w-fit items-center gap-2 rounded-full border border-transparent bg-dark/40 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white/90 cursor-pointer"
+            className="relative inline-flex w-fit items-center gap-2 rounded-full border border-transparent bg-dark/40 px-6 py-3 text-sm font-semibold text-white/90 cursor-pointer"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
