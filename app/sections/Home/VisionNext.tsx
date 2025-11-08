@@ -24,20 +24,20 @@ const steps = [
   },
 ];
 
-const ringTools = [
-  { name: "Figma", icon: "🎨", style: { top: "-6%", left: "50%" } },
-  { name: "Notion", icon: "🧾", style: { top: "10%", right: "-4%" } },
-  { name: "Slack", icon: "💬", style: { top: "36%", right: "-9%" } },
-  { name: "HubSpot", icon: "🧡", style: { top: "64%", right: "-5%" } },
-  { name: "Framer", icon: "🧩", style: { bottom: "-6%", right: "28%" } },
-  { name: "Cloud", icon: "☁️", style: { bottom: "-6%", left: "28%" } },
-  { name: "Teams", icon: "👥", style: { top: "64%", left: "-5%" } },
-  { name: "Photoshop", icon: "🖌️", style: { top: "36%", left: "-9%" } },
-  { name: "Miro", icon: "🗺️", style: { top: "10%", left: "-4%" } },
-  { name: "GitHub", icon: "🐙", style: { top: "50%", right: "18%" } },
-  { name: "Typeform", icon: "📝", style: { bottom: "16%", left: "18%" } },
-  { name: "Linear", icon: "⬛", style: { top: "16%", right: "18%" } },
-];
+// const ringTools = [
+//   { name: "Figma", icon: "🎨", style: { top: "-6%", left: "50%" } },
+//   { name: "Notion", icon: "🧾", style: { top: "10%", right: "-4%" } },
+//   { name: "Slack", icon: "💬", style: { top: "36%", right: "-9%" } },
+//   { name: "HubSpot", icon: "🧡", style: { top: "64%", right: "-5%" } },
+//   { name: "Framer", icon: "🧩", style: { bottom: "-6%", right: "28%" } },
+//   { name: "Cloud", icon: "☁️", style: { bottom: "-6%", left: "28%" } },
+//   { name: "Teams", icon: "👥", style: { top: "64%", left: "-5%" } },
+//   { name: "Photoshop", icon: "🖌️", style: { top: "36%", left: "-9%" } },
+//   { name: "Miro", icon: "🗺️", style: { top: "10%", left: "-4%" } },
+//   { name: "GitHub", icon: "🐙", style: { top: "50%", right: "18%" } },
+//   { name: "Typeform", icon: "📝", style: { bottom: "16%", left: "18%" } },
+//   { name: "Linear", icon: "⬛", style: { top: "16%", right: "18%" } },
+// ];
 
 const VisionNext = () => {
   return (
@@ -82,7 +82,7 @@ const VisionNext = () => {
                 transition={{ duration: 0.4, delay: index * 0.08 }}
                 className="flex gap-4"
               >
-                <div className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-teal-blue via-blue-light to-purple-dark text-sm font-semibold text-white shadow-[0_0_18px_rgba(115,97,255,0.28)]">
+                <div className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-purple-vibrant to-purple-dark text-sm font-semibold text-white shadow-[0_0_18px_rgba(115,97,255,0.28)]">
                   ✓
                 </div>
                 <div className="space-y-1 text-left">
@@ -113,7 +113,7 @@ const VisionNext = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="group relative mt-4 inline-flex w-fit items-center gap-3 rounded-full border border-transparent bg-dark/40 px-7 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white/90 cursor-pointer"
+            className="group relative mt-4 inline-flex w-fit items-center gap-3 rounded-full border border-transparent bg-dark/40 px-7 py-3 text-sm font-semibold  text-white/90 cursor-pointer"
           >
             <span className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark opacity-80 blur" />
             <span className="absolute inset-[1px] rounded-full bg-dark" />
@@ -134,17 +134,25 @@ const VisionNext = () => {
         >
           <div className="relative w-full max-w-[420px]">
             {/* Connecting line */}
-            <svg
+            <motion.svg
               className="pointer-events-none absolute left-[-38%] top-1/2 hidden h-40 w-[46%] -translate-y-1/2 text-white/10 lg:block"
               viewBox="0 0 200 120"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <path
+              <motion.path
                 d="M198 60C170 60 150 60 120 86C92 110 72 114 36 114C14 114 6 100 2 92"
                 stroke="url(#curveGradient)"
                 strokeWidth="2"
                 strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, delay: 0.5, ease: "easeInOut" }}
               />
               <defs>
                 <linearGradient
@@ -160,31 +168,204 @@ const VisionNext = () => {
                   <stop offset="1" stopColor="#f6b773" stopOpacity="0.2" />
                 </linearGradient>
               </defs>
-            </svg>
+            </motion.svg>
 
-            <div className="relative mx-auto flex h-[360px] w-[360px] items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-[#1b1729] via-[#141022] to-[#0d0b18] shadow-[0_40px_120px_-50px_rgba(0,0,0,0.65)]">
-              <div className="relative flex h-60 w-60 items-center justify-center rounded-full border border-white/5 bg-gradient-to-b from-[#1c1630] via-[#110c22] to-[#090613] text-white">
-                <div className="absolute inset-0 rounded-full border border-white/10 opacity-60" />
-                <div className="absolute inset-[18px] rounded-full border border-white/5 opacity-40" />
-                <span className="relative text-xl font-semibold tracking-[0.32em] text-white/80">
-                  Transform
-                </span>
-              </div>
+            {/* Outer rotating ring with glow */}
+            <motion.div
+              className="relative mx-auto flex h-[360px] w-[360px] items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-[#1b1729] via-[#141022] to-[#0d0b18] shadow-[0_40px_120px_-50px_rgba(0,0,0,0.65)]"
+              initial={{ opacity: 0, scale: 0.8, rotate: -180 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              animate={{
+                boxShadow: [
+                  "0_40px_120px_-50px_rgba(115,97,255,0.15)",
+                  "0_40px_120px_-50px_rgba(28,126,154,0.25)",
+                  "0_40px_120px_-50px_rgba(115,97,255,0.15)",
+                ],
+              }}
+              transition={{
+                opacity: { duration: 1, ease: "easeOut" },
+                scale: { duration: 1, ease: "easeOut" },
+                rotate: { duration: 1, ease: "easeOut" },
+                boxShadow: {
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                },
+              }}
+            >
+              {/* Rotating gradient border */}
+              <motion.div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, transparent, rgba(115,97,255,0.1), transparent, rgba(28,126,154,0.1), transparent)",
+                }}
+                animate={{ rotate: 360 }}
+                transition={{
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
 
-              {ringTools.map((tool, index) => (
+              {/* Pulsing center circle */}
+              <motion.div
+                className="relative flex h-60 w-60 items-center justify-center rounded-full border border-white/5 bg-gradient-to-b from-[#1c1630] via-[#110c22] to-[#090613] text-white"
+                animate={{
+                  scale: [1, 1.05, 1],
+                  boxShadow: [
+                    "0_0_0px_rgba(115,97,255,0)",
+                    "0_0_30px_rgba(115,97,255,0.3)",
+                    "0_0_0px_rgba(115,97,255,0)",
+                  ],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
                 <motion.div
-                  key={tool.name}
-                  className="absolute flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl text-white/90 shadow-[0_8px_26px_rgba(0,0,0,0.4)] backdrop-blur"
-                  style={tool.style as React.CSSProperties}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ duration: 0.4, delay: 0.15 + index * 0.05 }}
+                  className="absolute inset-0 rounded-full border border-white/10 opacity-60"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                    opacity: [0.6, 0.8, 0.6],
+                  }}
+                  transition={{
+                    duration: 2.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+                <motion.div
+                  className="absolute inset-[18px] rounded-full border border-white/5 opacity-40"
+                  animate={{
+                    scale: [1, 1.15, 1],
+                    opacity: [0.4, 0.6, 0.4],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+                <motion.span
+                  className="relative text-xl font-semibold tracking-[0.32em] text-white/80"
+                  animate={{
+                    opacity: [0.8, 1, 0.8],
+                    textShadow: [
+                      "0_0_0px_rgba(115,97,255,0)",
+                      "0_0_20px_rgba(115,97,255,0.5)",
+                      "0_0_0px_rgba(115,97,255,0)",
+                    ],
+                  }}
+                  transition={{
+                    duration: 2.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                 >
-                  <span>{tool.icon}</span>
-                </motion.div>
+                  Transform
+                </motion.span>
+              </motion.div>
+
+              {/* Orbiting tool icons */}
+              {/* {ringTools.map((tool, index) => {
+                const orbitDuration = 30 + index * 2; // Varying speeds
+
+                return (
+                  <motion.div
+                    key={tool.name}
+                    className="absolute flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl text-white/90 shadow-[0_8px_26px_rgba(0,0,0,0.4)] backdrop-blur cursor-pointer group"
+                    style={tool.style as React.CSSProperties}
+                    initial={{ opacity: 0, scale: 0, rotate: -180 }}
+                    whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    animate={{
+                      rotate: [0, 360],
+                      scale: [1, 1.1, 1],
+                    }}
+                    transition={{
+                      opacity: {
+                        duration: 0.5,
+                        delay: 0.2 + index * 0.06,
+                        type: "spring",
+                        stiffness: 200,
+                        damping: 15,
+                      },
+                      scale: {
+                        duration: 2 + index * 0.1,
+                        delay: 0.2 + index * 0.06,
+                        repeat: Infinity,
+                        repeatType: "reverse",
+                        ease: "easeInOut",
+                      },
+                      rotate: {
+                        delay: 0.2 + index * 0.06,
+                        duration: orbitDuration,
+                        repeat: Infinity,
+                        ease: "linear",
+                      },
+                    }}
+                    whileHover={{
+                      scale: 1.2,
+                      rotate: 0,
+                      zIndex: 50,
+                      boxShadow: "0_8px_32px_rgba(115,97,255,0.6)",
+                      borderColor: "rgba(115,97,255,0.5)",
+                    }}
+                  >
+                    <motion.span
+                      animate={{
+                        rotate: [-360, 0],
+                      }}
+                      transition={{
+                        rotate: {
+                          duration: orbitDuration,
+                          repeat: Infinity,
+                          ease: "linear",
+                        },
+                      }}
+                      className="relative z-10"
+                    >
+                      {tool.icon}
+                    </motion.span>
+                    <motion.div
+                      className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white/10 px-2 py-1 text-xs text-white/90 opacity-0 backdrop-blur-sm"
+                      initial={{ opacity: 0, y: -5 }}
+                      whileHover={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      {tool.name}
+                    </motion.div>
+                  </motion.div>
+                );
+              })} */}
+
+              {/* Floating particles */}
+              {[...Array(6)].map((_, i) => (
+                <motion.div
+                  key={`particle-${i}`}
+                  className="absolute h-1 w-1 rounded-full bg-white/20"
+                  style={{
+                    top: `${20 + i * 15}%`,
+                    left: `${15 + i * 12}%`,
+                  }}
+                  animate={{
+                    y: [0, -20, 0],
+                    opacity: [0.2, 0.6, 0.2],
+                    scale: [1, 1.5, 1],
+                  }}
+                  transition={{
+                    duration: 3 + i * 0.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: i * 0.3,
+                  }}
+                />
               ))}
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>

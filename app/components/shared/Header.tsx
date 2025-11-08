@@ -160,7 +160,7 @@ const Header = () => {
 
           <button
             onClick={() => scrollToSection("contact")}
-            className="hidden cursor-pointer md:inline-flex bg-gradient-to-r from-teal-blue  to-purple-dark p-[1px] transition-transform hover:scale-105"
+            className="hidden rounded-full cursor-pointer md:inline-flex bg-gradient-to-r from-teal-blue  to-purple-vibrant p-[1px] transition-transform hover:scale-105"
           >
             <span className=" bg-navy-900 px-6 py-2 text-xs font-bold uppercase text-white">
               Get In Touch

@@ -92,7 +92,7 @@ const Services = () => {
               show: { opacity: 1, y: 0 },
             }}
           >
-            <span className="bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-teal-blue via-blue-light to-purple-vibrant bg-clip-text text-transparent">
               Comprehensive Solutions
             </span>
             <br />
@@ -213,7 +213,7 @@ const Services = () => {
                 });
               }
             }}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark rounded-full text-white font-semibold text-lg hover:shadow-lg hover:shadow-teal-blue/50 transition-all duration-300 cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-vibrant to-teal-blue rounded-full text-white font-semibold text-lg hover:shadow-lg hover:shadow-teal-blue/50 transition-all duration-300 cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

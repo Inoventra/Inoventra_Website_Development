@@ -48,7 +48,7 @@ const WhyPartner = () => {
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-16">
         <div className="text-center text-white">
           <motion.p
-            className="text-sm font-semibold uppercase tracking-[0.28em] text-white/60"
+            className="text-sm font-semibold text-white/60"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -116,7 +116,7 @@ const WhyPartner = () => {
               {approachItems.map((item, index) => (
                 <li key={item.title} className="flex gap-4">
                   <motion.span
-                    className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-teal-blue via-blue-light to-purple-dark text-sm text-white"
+                    className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-purple-vibrant  to-purple-dark text-sm text-white"
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true, amount: 0.6 }}
@@ -125,7 +125,7 @@ const WhyPartner = () => {
                     ✓
                   </motion.span>
                   <div className="space-y-1 text-left">
-                    <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white">
+                    <p className="text-sm font-semibold text-white">
                       {item.title}
                     </p>
                     <p className="text-sm text-white/60 sm:text-[15px]">
@@ -185,11 +185,11 @@ const WhyPartner = () => {
                   type="button"
                   className={`flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-sm font-semibold transition-colors ${
                     tab.active
-                      ? "bg-gradient-to-br from-teal-blue via-blue-light to-purple-dark text-white"
+                      ? "bg-gradient-to-br from-purple-vibrant to-purple-dark text-white"
                       : "bg-white/5 text-white/50 hover:text-white"
                   }`}
                 >
-                  {tab.label.slice(0, 1)}
+                  {/* {tab.label.slice(0, 1)}  */}✓
                 </button>
               ))}
             </div>

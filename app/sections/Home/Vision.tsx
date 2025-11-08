@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import VisionIllustrationIcon from "@/app/components/icons/VisionIllustrationIcon";
 
 const phases = [
   {
@@ -68,7 +69,7 @@ const Vision = () => {
             service journey
           </p>
           <h2 className="text-[32px] font-extrabold leading-tight text-white sm:text-[40px] lg:text-[52px]">
-            <span className="bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-purple-vibrant via-blue-light to-teal-blue bg-clip-text text-transparent">
               Where Vision
             </span>{" "}
             Meets Execution
@@ -85,62 +86,9 @@ const Vision = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="relative mt-16 hidden w-full max-w-4xl rounded-[32px] border border-white/5 bg-gradient-to-b from-[#1b1729]/60 to-[#0e0b19]/40 p-16 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.75)] md:block"
+          className="relative mt-16 hidden w-full max-w-4xl rounded-[32px] p-16  md:block"
         >
-          <svg
-            className="pointer-events-none h-[420px] w-full"
-            viewBox="0 0 800 420"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient
-                id="journeyGradient1"
-                x1="120"
-                y1="60"
-                x2="640"
-                y2="360"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#f6b773" />
-                <stop offset="0.5" stopColor="#f58ef2" />
-                <stop offset="1" stopColor="#6d92ff" />
-              </linearGradient>
-              <linearGradient
-                id="journeyGradient2"
-                x1="80"
-                y1="360"
-                x2="680"
-                y2="80"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#6bd1ff" />
-                <stop offset="0.5" stopColor="#ad7dfa" />
-                <stop offset="1" stopColor="#f7c27d" />
-              </linearGradient>
-              <filter id="glow" x="-200" y="-200" width="1200" height="1200">
-                <feGaussianBlur stdDeviation="20" result="coloredBlur" />
-                <feMerge>
-                  <feMergeNode in="coloredBlur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <path
-              d="M120 120C220 40 360 140 540 120C640 108 690 100 680 140"
-              stroke="url(#journeyGradient1)"
-              strokeWidth="6"
-              strokeLinecap="round"
-              filter="url(#glow)"
-            />
-            <path
-              d="M120 320C180 380 320 380 460 340C560 310 640 320 680 360"
-              stroke="url(#journeyGradient2)"
-              strokeWidth="6"
-              strokeLinecap="round"
-              filter="url(#glow)"
-            />
-          </svg>
+          <VisionIllustrationIcon />
 
           {phases.map((phase) => (
             <motion.div
@@ -157,7 +105,7 @@ const Vision = () => {
                 <div className="relative z-10 text-[11px] font-semibold uppercase tracking-widest text-white/80">
                   {phase.title}
                 </div>
-                <div className="relative z-10 text-[11px] text-white/60">
+                <div className="relative z-10 text-[9px] text-white/60">
                   {phase.subtitle}
                 </div>
               </div>
@@ -228,7 +176,7 @@ const Vision = () => {
                 });
               }
             }}
-            className="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-105 cursor-pointer"
+            className="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-vibrant to-teal-blue px-8 py-3 text-sm font-semibold text-white transition-transform hover:scale-105 cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
