@@ -216,9 +216,19 @@ const Vision = () => {
             </p>
           </div>
 
-          <motion.a
-            href="/contact-us"
-            className="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-105"
+          <motion.button
+            onClick={() => {
+              const contactSection = document.getElementById("contact");
+              if (contactSection) {
+                const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
+                const elementTop = contactSection.offsetTop - headerHeight;
+                window.scrollTo({
+                  top: elementTop,
+                  behavior: "smooth",
+                });
+              }
+            }}
+            className="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:scale-105 cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -235,7 +245,7 @@ const Vision = () => {
             >
               →
             </motion.span>
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>

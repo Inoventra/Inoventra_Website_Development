@@ -97,13 +97,23 @@ const VisionNext = () => {
             ))}
           </div>
 
-          <motion.a
-            href="#contact"
+          <motion.button
+            onClick={() => {
+              const contactSection = document.getElementById("contact");
+              if (contactSection) {
+                const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
+                const elementTop = contactSection.offsetTop - headerHeight;
+                window.scrollTo({
+                  top: elementTop,
+                  behavior: "smooth",
+                });
+              }
+            }}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="group relative mt-4 inline-flex w-fit items-center gap-3 rounded-full border border-transparent bg-dark/40 px-7 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white/90"
+            className="group relative mt-4 inline-flex w-fit items-center gap-3 rounded-full border border-transparent bg-dark/40 px-7 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white/90 cursor-pointer"
           >
             <span className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark opacity-80 blur" />
             <span className="absolute inset-[1px] rounded-full bg-dark" />
@@ -111,7 +121,7 @@ const VisionNext = () => {
             <span className="relative text-lg transition-transform group-hover:translate-x-1">
               →
             </span>
-          </motion.a>
+          </motion.button>
         </motion.div>
 
         {/* Right Column */}

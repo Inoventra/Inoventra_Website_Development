@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import PlusIcon from "../icons/PlusIcon";
@@ -14,22 +14,43 @@ const Header = () => {
   const router = useRouter();
   const isCareer = pathname === "/career";
 
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      if (pathname === "/") {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
+          const elementTop = section.offsetTop - headerHeight;
+
+          window.scrollTo({
+            top: elementTop,
+            behavior: "smooth",
+          });
+        }
+      } else {
+        router.push("/");
+        sessionStorage.setItem("scrollToSection", sectionId);
+      }
+    },
+    [pathname, router]
+  );
+
   const NavLink = ({
     href,
     text,
     pathname,
     mobile = false,
     onLinkClick,
-    scrollToServices = false,
+    scrollToSectionId,
   }: {
     href: string;
     text: string;
     pathname: string;
     mobile?: boolean;
     onLinkClick?: () => void;
-    scrollToServices?: boolean;
+    scrollToSectionId?: string;
   }) => {
-    const isActive = scrollToServices
+    const isActive = scrollToSectionId
       ? false
       : pathname === href || pathname === href + "/";
 
@@ -39,24 +60,9 @@ const Header = () => {
       : "hover:text-white";
 
     const handleClick = (e: React.MouseEvent) => {
-      if (scrollToServices) {
+      if (scrollToSectionId) {
         e.preventDefault();
-
-        if (pathname === "/") {
-          const servicesSection = document.getElementById("services");
-          if (servicesSection) {
-            const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
-            const elementTop = servicesSection.offsetTop - headerHeight;
-
-            window.scrollTo({
-              top: elementTop,
-              behavior: "smooth",
-            });
-          }
-        } else {
-          router.push("/");
-          sessionStorage.setItem("scrollToServices", "true");
-        }
+        scrollToSection(scrollToSectionId);
       }
 
       if (mobile && onLinkClick) {
@@ -84,6 +90,18 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (pathname === "/") {
+      const scrollToSectionId = sessionStorage.getItem("scrollToSection");
+      if (scrollToSectionId) {
+        sessionStorage.removeItem("scrollToSection");
+        setTimeout(() => {
+          scrollToSection(scrollToSectionId);
+        }, 100);
+      }
+    }
+  }, [pathname]);
+
   const links = [
     {
       name: "ABOUT US",
@@ -92,19 +110,22 @@ const Header = () => {
     {
       name: "SERVICES",
       href: "/",
-      scrollToServices: true,
+      scrollToSectionId: "services",
     },
     {
       name: "WHY Inoventra",
-      href: "/why-inoventra",
+      href: "/",
+      scrollToSectionId: "why-partner",
     },
     {
       name: "CASE STUDIES",
-      href: "/case-studies",
+      href: "/",
+      scrollToSectionId: "case-studies",
     },
     {
       name: "EXPLORE OUR SERVICES",
-      href: "/services",
+      href: "/",
+      scrollToSectionId: "contact",
     },
   ];
 
@@ -132,19 +153,19 @@ const Header = () => {
                 href={navL.href}
                 text={navL.name}
                 pathname={pathname}
-                scrollToServices={navL.scrollToServices}
+                scrollToSectionId={navL.scrollToSectionId}
               />
             ))}
           </div>
 
-          <Link
-            href="/contact-us"
-            className="hidden md:inline-flex bg-gradient-to-r from-teal-blue  to-purple-dark p-[1px] transition-transform hover:scale-105"
+          <button
+            onClick={() => scrollToSection("contact")}
+            className="hidden cursor-pointer md:inline-flex bg-gradient-to-r from-teal-blue  to-purple-dark p-[1px] transition-transform hover:scale-105"
           >
             <span className=" bg-navy-900 px-6 py-2 text-xs font-bold uppercase text-white">
               Get In Touch
             </span>
-          </Link>
+          </button>
         </div>
 
         {/* Mobile Hamburger Menu Button */}
@@ -200,18 +221,21 @@ const Header = () => {
                   text={navL.name}
                   pathname={pathname}
                   mobile
-                  scrollToServices={navL.scrollToServices}
+                  scrollToSectionId={navL.scrollToSectionId}
                   onLinkClick={() => setIsMobileMenuOpen(false)}
                 />
               ))}
-              <Link
-                href="/contact-us"
-                className="md:hidden inline-flex bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark p-[1px] rounded-full transition-transform hover:scale-105"
+              <button
+                onClick={() => {
+                  scrollToSection("contact");
+                  setIsMobileMenuOpen(false);
+                }}
+                className="md:hidden cursor-pointer inline-flex bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark p-[1px] rounded-full transition-transform hover:scale-105"
               >
                 <span className="rounded-full bg-navy-900 px-6 py-2 text-xs font-bold uppercase text-white">
                   Get In Touch
                 </span>
-              </Link>
+              </button>
             </div>
           </div>
         </div>

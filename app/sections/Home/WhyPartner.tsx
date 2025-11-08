@@ -36,7 +36,10 @@ const impactTabs = [
 
 const WhyPartner = () => {
   return (
-    <section className="relative overflow-hidden bg-dark py-24 px-6 sm:px-10 lg:px-16">
+    <section
+      id="why-partner"
+      className="relative overflow-hidden bg-dark py-24 px-6 sm:px-10 lg:px-16"
+    >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-[-80px] left-[-120px] h-64 w-64 rounded-full bg-purple-dark/40 blur-3xl" />
         <div className="absolute bottom-[-120px] right-[-100px] h-72 w-72 rounded-full bg-teal-blue/25 blur-[140px]" />

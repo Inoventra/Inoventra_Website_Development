@@ -48,7 +48,10 @@ const stories = [
 
 const CaseStudy = () => {
   return (
-    <section className="relative overflow-hidden bg-dark py-24 px-6 sm:px-10 lg:px-16">
+    <section
+      id="case-studies"
+      className="relative overflow-hidden bg-dark py-24 px-6 sm:px-10 lg:px-16"
+    >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[-120px] top-[-100px] h-56 w-56 rounded-full bg-purple-dark/40 blur-3xl" />
         <div className="absolute right-[-140px] top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-teal-blue/25 blur-[140px]" />

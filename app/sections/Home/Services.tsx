@@ -50,7 +50,10 @@ const Services = () => {
   ];
 
   return (
-    <section className="relative bg-dark py-20 px-8 lg:px-16 overflow-hidden">
+    <section
+      id="services"
+      className="relative bg-dark py-20 px-8 lg:px-16 overflow-hidden"
+    >
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute left-0 top-1/4 w-64 h-64 bg-teal-blue rounded-full blur-3xl" />
@@ -198,9 +201,19 @@ const Services = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
         >
-          <motion.a
-            href="/services"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark rounded-full text-white font-semibold text-lg hover:shadow-lg hover:shadow-teal-blue/50 transition-all duration-300"
+          <motion.button
+            onClick={() => {
+              const servicesSection = document.getElementById("services");
+              if (servicesSection) {
+                const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
+                const elementTop = servicesSection.offsetTop - headerHeight;
+                window.scrollTo({
+                  top: elementTop,
+                  behavior: "smooth",
+                });
+              }
+            }}
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark rounded-full text-white font-semibold text-lg hover:shadow-lg hover:shadow-teal-blue/50 transition-all duration-300 cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -222,7 +235,7 @@ const Services = () => {
                 strokeLinejoin="round"
               />
             </motion.svg>
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>

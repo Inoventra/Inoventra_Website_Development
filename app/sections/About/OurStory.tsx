@@ -155,9 +155,19 @@ const OurStory = () => {
             </p>
           </div>
 
-          <motion.a
-            href="#contact"
-            className="relative inline-flex w-fit items-center gap-2 rounded-full border border-transparent bg-dark/40 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white/90"
+          <motion.button
+            onClick={() => {
+              const contactSection = document.getElementById("contact");
+              if (contactSection) {
+                const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
+                const elementTop = contactSection.offsetTop - headerHeight;
+                window.scrollTo({
+                  top: elementTop,
+                  behavior: "smooth",
+                });
+              }
+            }}
+            className="relative inline-flex w-fit items-center gap-2 rounded-full border border-transparent bg-dark/40 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white/90 cursor-pointer"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
@@ -165,7 +175,7 @@ const OurStory = () => {
             <span className="absolute inset-[1px] rounded-full bg-dark" />
             <span className="relative">Start Your Journey</span>
             <span className="relative text-lg">→</span>
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>
