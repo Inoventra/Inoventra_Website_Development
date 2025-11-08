@@ -21,7 +21,7 @@ const OurStory = () => {
         <div className="absolute right-[15%] top-[40%] h-48 w-48 rounded-full bg-blue-light/30 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-20 text-center text-white pt-8">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-20 text-center text-white pt-4">
         {/* Orb illustration */}
         <motion.div
           className="relative h-44 w-44"

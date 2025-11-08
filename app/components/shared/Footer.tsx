@@ -133,7 +133,16 @@ const Footer = () => {
             <p className="text-white">
               © {new Date().getFullYear()} Inoventra. All rights reserved.
             </p>
-            <p className="text-white">Designed by @mrchidex</p>
+            <p className="text-white/20 text-xs">
+              Designed by{" "}
+              <a
+                href="https://github.com/mr-chidex"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                @mrchidex
+              </a>
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <SocialButton
