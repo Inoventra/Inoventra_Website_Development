@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import EmailAtIcon from "@/app/components/icons/EmailAtIcon";
 
@@ -18,6 +18,39 @@ const contactOptions = [
 ];
 
 const GetInTouch = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id.replace("contact-", "")]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const { name, email, message } = formData;
+
+    // Create mailto link with form data
+    const subject = encodeURIComponent("Contact Form Submission");
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    const mailtoLink = `mailto:info@inoventra.com?subject=${subject}&body=${body}`;
+
+    // Open mailto link
+    window.location.href = mailtoLink;
+  };
+
   return (
     <section
       id="contact"
@@ -358,6 +391,7 @@ const GetInTouch = () => {
 
         {/* Contact Form */}
         <motion.form
+          onSubmit={handleSubmit}
           className="w-full rounded-[32px] border border-white/10 bg-[#0d0919]/70 p-6 sm:p-8 shadow-[0_30px_100px_-60px_rgba(0,0,0,0.85)]"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -376,6 +410,9 @@ const GetInTouch = () => {
                 id="contact-name"
                 type="text"
                 placeholder="Enter your name"
+                value={formData.name}
+                onChange={handleInputChange}
+                required
                 className="rounded-2xl border border-white/10 bg-[#141026] px-4 py-3 text-sm text-white/90 outline-none transition focus:border-blue-light/60 focus:shadow-[0_0_0_2px_rgba(116,215,245,0.25)]"
               />
             </div>
@@ -390,6 +427,9 @@ const GetInTouch = () => {
                 id="contact-email"
                 type="email"
                 placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
                 className="rounded-2xl border border-white/10 bg-[#141026] px-4 py-3 text-sm text-white/90 outline-none transition focus:border-blue-light/60 focus:shadow-[0_0_0_2px_rgba(116,215,245,0.25)]"
               />
             </div>
@@ -406,6 +446,9 @@ const GetInTouch = () => {
               id="contact-message"
               rows={5}
               placeholder="Share your project goals..."
+              value={formData.message}
+              onChange={handleInputChange}
+              required
               className="rounded-2xl border border-white/10 bg-[#141026] px-4 py-3 text-sm text-white/90 outline-none transition focus:border-purple-dark/60 focus:shadow-[0_0_0_2px_rgba(93,45,155,0.25)]"
             />
           </div>
@@ -413,7 +456,7 @@ const GetInTouch = () => {
           <div className="mt-6">
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-purple-vibrant to-purple-dark px-6 py-3 text-sm font-bold uppercase text-white transition-transform hover:scale-[1.01]"
+              className="inline-flex w-full cursor-pointer items-center justify-center rounded-2xl bg-gradient-to-r from-purple-vibrant to-purple-dark px-6 py-3 text-sm font-bold uppercase text-white transition-transform hover:scale-[1.01]"
             >
               Send Message
             </button>

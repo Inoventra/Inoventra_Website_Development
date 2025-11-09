@@ -146,12 +146,12 @@ const Vision = () => {
           className="relative mt-24 w-full max-w-md overflow-hidden rounded-[32px] border border-white/8 bg-gradient-to-br from-[#1e1730]/80 to-[#0d0a17]/90 p-10 text-center shadow-[0_50px_120px_-50px_rgba(18,15,45,0.9)]"
         >
           <div className="absolute inset-0 bg-gradient-to-br from-white/6 via-purple-dark/10 to-transparent opacity-70" />
-          <div className="relative mx-auto mb-8 h-40 w-40 overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]">
+          <div className="relative mx-auto mb-8 h-48 w-48 overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]">
             <Image
-              src="/images/IMG_4540.PNG"
+              src="/images/contact2.PNG"
               alt="Customer support"
               fill
-              className="object-cover"
+              className="object-cover object-top"
               sizes="160px"
               priority
             />

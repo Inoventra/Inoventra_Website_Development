@@ -87,11 +87,11 @@ const WhyPartner = () => {
             transition={{ duration: 0.6 }}
           >
             <Image
-              src="/images/WhatsApp Image 2025-09-08 at 14.13.06.jpeg"
+              src="/images/partner.PNG"
               alt="Business partnership"
               width={960}
               height={720}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#05040c]/20 via-transparent to-[#06040d]/30" />
@@ -148,7 +148,7 @@ const WhyPartner = () => {
             transition={{ duration: 0.6 }}
           >
             <Image
-              src="/images/WhatsApp Image 2025-09-08 at 14.13.01.jpeg"
+              src="/images/strategy.PNG"
               alt="Strategic Excellence"
               width={960}
               height={720}
@@ -157,7 +157,7 @@ const WhyPartner = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#080613]/70 via-[#0c0918]/20 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 space-y-2 text-left text-white">
               <h4 className="text-xl font-semibold">Strategic Excellence</h4>
-              <p className="text-sm text-white/70">
+              <p className="text-sm text-white font-bold">
                 Turning complex challenges into streamlined solutions that drive
                 growth.
               </p>
@@ -196,12 +196,12 @@ const WhyPartner = () => {
 
             <div className="mt-8 flex flex-1 items-center justify-center rounded-[24px] border border-white/10 bg-gradient-to-br from-[#1c132a] via-[#120d22] to-[#080610] p-6">
               <div className="relative flex w-full max-w-[260px] flex-col items-center gap-4 text-center">
-                <div className="relative h-28 w-full overflow-hidden rounded-2xl border border-white/15">
+                <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-white/15">
                   <Image
-                    src="/images/IMG_4540.PNG"
+                    src="/images/impact.PNG"
                     alt="Happy clients"
                     fill
-                    className="object-cover"
+                    className="object-cover object-top"
                     sizes="240px"
                   />
                 </div>

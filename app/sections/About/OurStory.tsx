@@ -21,13 +21,14 @@ const OurStory = () => {
         <div className="absolute right-[15%] top-[40%] h-48 w-48 rounded-full bg-blue-light/30 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-20 text-center text-white pt-4">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-20 text-center text-white pt-24 lg:pt-32">
         {/* Orb illustration */}
         <motion.div
           className="relative h-44 w-44"
           initial={{ opacity: 0, scale: 0.5, rotate: -180 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
           whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0 }}
           transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
         >
           {/* Main orb with pulsing glow */}
@@ -304,18 +305,20 @@ const OurStory = () => {
           <motion.p
             className="text-xs font-semibold uppercase tracking-[0.35em] text-white/60"
             initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.4 }}
+            viewport={{ once: true, amount: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
           >
             Our Story
           </motion.p>
           <motion.h1
             className="text-3xl font-bold leading-tight sm:text-4xl lg:text-[46px]"
             initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true, amount: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
           >
             From Vision to Reality: The Inoventra Way
           </motion.h1>
@@ -324,9 +327,10 @@ const OurStory = () => {
         <motion.div
           className="max-w-3xl space-y-6 text-base text-white/70 sm:text-lg"
           initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
         >
           <h2 className="text-xl font-semibold text-white sm:text-2xl">
             Why We Exist
