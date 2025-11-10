@@ -379,8 +379,18 @@ const GetInTouch = () => {
                 onClick={() => setIsBookingOpen(true)}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{
+                  scale: {
+                    duration: 1.6,
+                    repeat: Infinity,
+                    repeatType: "loop",
+                    ease: "easeInOut",
+                  },
+                  opacity: { delay: 0.35, duration: 0.5 },
+                  y: { delay: 0.35, duration: 0.5 },
+                }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ delay: 0.35, duration: 0.5 }}
                 className="group relative mt-4 inline-flex w-fit items-center gap-3 rounded-full border border-transparent bg-dark/40 px-7 py-3 text-sm font-semibold  text-white/90 cursor-pointer"
               >
                 <span className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark opacity-80 blur" />
@@ -467,7 +477,7 @@ const GetInTouch = () => {
         </motion.form>
       </div>
       <Modal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)}>
-        <div className=" w-[85vw] lg:w-[70vw] h-[80vh]">
+        <div className=" w-[85vw] lg:w-[70vw] h-[85vh]">
           <WpBooking />
         </div>
       </Modal>

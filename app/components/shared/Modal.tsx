@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import CloseIcon from "../icons/ClockIcon";
 import { AnimatePresence, motion } from "framer-motion";
+import CloseIcon from "../icons/CloseIcon";
 
 interface ModalProps {
   isOpen: boolean;
@@ -72,10 +72,10 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
           >
             <button
               onClick={onClose}
-              className="absolute top-4 cursor-pointer right-4 font-bold text-3xl text-gray-500 hover:text-gray-700"
+              className="absolute top-4 cursor-pointer right-2 font-bold text-sm text-gray-500 hover:text-gray-700"
               aria-label="Close modal"
             >
-              x
+              <CloseIcon />
             </button>
 
             {children}
