@@ -68,7 +68,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-dark text-white">
+    <footer className="bg-gradient-to-r from-purple-dark via-purple-dark to-purple-vibrant text-white">
       {/* Floating WhatsApp Button */}
       <a
         href="https://wa.me/447923830034"
