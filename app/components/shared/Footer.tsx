@@ -4,11 +4,11 @@ import FacebookIcon from "../icons/FacebookIcon";
 import LinkedInIcon from "../icons/LinkedInIcon";
 import InstagramIcon from "../icons/InstagramIcon";
 import { usePathname, useRouter } from "next/navigation";
-import YoutubeIcon from "../icons/YoutubeIcon";
-import TiktokIcon from "../icons/TiktokIcon";
 import EmailAtIcon from "../icons/EmailAtIcon";
 import PhoneNoIcon from "../icons/PhoneNoIcon";
 import Image from "next/image";
+import { EMAIL_ADDRESS } from "@/app/utils/constants";
+import XIcon from "../icons/XIcon";
 
 const ServicesLink = ({
   onClick,
@@ -69,6 +69,22 @@ const Footer = () => {
 
   return (
     <footer className="bg-dark text-white">
+      {/* Floating WhatsApp Button */}
+      <a
+        href="https://wa.me/447923830034"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center transition-transform duration-300 hover:scale-105 justify-center text-white shadow-lg hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white/40"
+      >
+        <Image
+          src="/images/whatsapp.png"
+          fill
+          alt=""
+          className=" h-full w-full"
+        />
+      </a>
+
       <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 lg:grid-cols-12">
         {/* Brand and CTA */}
         <div className="lg:col-span-6 flex flex-col gap-1 ">
@@ -81,18 +97,21 @@ const Footer = () => {
           <div className="flex flex-col gap-4 mt-6">
             <div className="flex items-center gap-3">
               <EmailAtIcon />
-              <a className="text-white underline" href={`mailto:inoventea`}>
-                Inoventra
+              <a
+                className="text-white underline"
+                href={`mailto:${EMAIL_ADDRESS}`}
+              >
+                {EMAIL_ADDRESS}
               </a>
             </div>
 
-            <div className="flex items-center gap-3">
+            {/* <div className="flex items-center gap-3">
               <PhoneNoIcon />
               <p>Nigeria: +234 902 ++++</p>
-            </div>
+            </div> */}
             <div className="flex items-center gap-3">
               <PhoneNoIcon />
-              <p>US: +1 (267) ++++</p>
+              <p>+44 7923 830034</p>
             </div>
           </div>
         </div>
@@ -134,7 +153,7 @@ const Footer = () => {
               © {new Date().getFullYear()} Inoventra. All rights reserved.
             </p>
             <p className="text-white/20 text-xs">
-              Designed by{" "}
+              Engineered by{" "}
               <a
                 href="https://github.com/mr-chidex"
                 target="_blank"
@@ -146,27 +165,27 @@ const Footer = () => {
           </div>
           <div className="flex items-center gap-3">
             <SocialButton
-              href="https://www.facebook.com/Inoventra"
+              href="https://www.facebook.com/share/1ASVqdVaCR/?mibextid=wwXIfr"
               label="f"
               icon={<FacebookIcon />}
             />
             <SocialButton
-              href="https://www.linkedin.com/company/Inoventra"
+              href="https://www.linkedin.com/company/inoventra/"
               label="l"
               icon={<LinkedInIcon />}
             />
             <SocialButton
-              href="https://www.tiktok.com/@Inoventra_"
+              href="https://x.com/inoventra?s=21"
               label="t"
-              icon={<TiktokIcon />}
+              icon={<XIcon className="w-6 h-6" />}
             />
-            <SocialButton
+            {/* <SocialButton
               href="https://www.youtube.com/@Inoventra-SL"
               label="y"
               icon={<YoutubeIcon />}
-            />
+            /> */}
             <SocialButton
-              href="https://instagram.com/inoventra"
+              href="https://www.instagram.com/inoventra?igsh=bHczemszZ2kzejdp&utm_source=qr"
               label="i"
               icon={<InstagramIcon />}
             />

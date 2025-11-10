@@ -1,6 +1,6 @@
 import React from "react";
 
-const XIcon = () => {
+const XIcon = ({ className }: { className?: string }) => {
   return (
     <svg
       width="42"
@@ -8,6 +8,7 @@ const XIcon = () => {
       viewBox="0 0 42 41"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={className}
     >
       <rect
         width="42"

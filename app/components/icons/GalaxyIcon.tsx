@@ -53,7 +53,7 @@ const GalaxyIcon = () => {
       </defs>
 
       {/* Outer ring - slow rotation */}
-      <g transform-origin="260 220">
+      <g style={{ transformOrigin: "260 220" }}>
         <animateTransform
           attributeName="transform"
           type="rotate"
@@ -73,7 +73,7 @@ const GalaxyIcon = () => {
       </g>
 
       {/* Middle ring - counter rotation */}
-      <g transform-origin="260 220">
+      <g style={{ transformOrigin: "260 220" }}>
         <animateTransform
           attributeName="transform"
           type="rotate"
@@ -93,7 +93,7 @@ const GalaxyIcon = () => {
       </g>
 
       {/* Inner ring - fast rotation */}
-      <g transform-origin="260 220">
+      <g style={{ transformOrigin: "260 220" }}>
         <animateTransform
           attributeName="transform"
           type="rotate"
@@ -159,7 +159,7 @@ const GalaxyIcon = () => {
 
       {/* Orbiting nodes */}
       <g fill="url(#node)" stroke="#ffffff22">
-        <g transform-origin="260 220">
+        <g style={{ transformOrigin: "260 220" }}>
           <animateTransform
             attributeName="transform"
             type="rotate"
@@ -178,7 +178,7 @@ const GalaxyIcon = () => {
           </circle>
         </g>
 
-        <g transform-origin="260 220">
+        <g style={{ transformOrigin: "260 220" }}>
           <animateTransform
             attributeName="transform"
             type="rotate"
@@ -197,7 +197,7 @@ const GalaxyIcon = () => {
           </circle>
         </g>
 
-        <g transform-origin="260 220">
+        <g style={{ transformOrigin: "260 220" }}>
           <animateTransform
             attributeName="transform"
             type="rotate"
@@ -216,7 +216,7 @@ const GalaxyIcon = () => {
           </circle>
         </g>
 
-        <g transform-origin="260 220">
+        <g style={{ transformOrigin: "260 220" }}>
           <animateTransform
             attributeName="transform"
             type="rotate"
@@ -235,7 +235,7 @@ const GalaxyIcon = () => {
           </circle>
         </g>
 
-        <g transform-origin="260 220">
+        <g style={{ transformOrigin: "260 220" }}>
           <animateTransform
             attributeName="transform"
             type="rotate"

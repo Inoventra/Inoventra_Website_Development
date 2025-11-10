@@ -3,19 +3,9 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import EmailAtIcon from "@/app/components/icons/EmailAtIcon";
-
-const contactOptions = [
-  {
-    title: "Email Us",
-    description: "info@inoventra.com",
-    icon: <EmailAtIcon />,
-  },
-  {
-    title: "Book a Meeting",
-    description: "Schedule a 30-min call",
-    icon: "📅",
-  },
-];
+import { EMAIL_ADDRESS } from "@/app/utils/constants";
+import Modal from "@/app/components/shared/Modal";
+import WpBooking from "@/app/components/shared/WpBooking";
 
 const GetInTouch = () => {
   const [formData, setFormData] = useState({
@@ -23,6 +13,7 @@ const GetInTouch = () => {
     email: "",
     message: "",
   });
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -45,7 +36,7 @@ const GetInTouch = () => {
       `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     );
 
-    const mailtoLink = `mailto:info@inoventra.com?subject=${subject}&body=${body}`;
+    const mailtoLink = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
 
     // Open mailto link
     window.location.href = mailtoLink;
@@ -374,18 +365,30 @@ const GetInTouch = () => {
           <span className="pointer-events-none absolute left-1/2 top-6 hidden h-[calc(100%-3rem)] w-px -translate-x-1/2 bg-gradient-to-b from-purple-vibrant bg-blue-light sm:block" />
 
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-around">
-            {contactOptions.map((option) => (
-              <div
-                key={option.title}
-                className="flex flex-1 flex-col items-center gap-2 text-center"
+            <div className="flex flex-1 flex-col items-center gap-2 text-center">
+              <span className="text-2xl">
+                <EmailAtIcon />
+              </span>
+              <p className="text-sm font-semibold text-white/80">Email Us</p>
+              <p className="text-sm text-white/60">{EMAIL_ADDRESS}</p>
+            </div>
+
+            <div className="flex flex-1 flex-col items-center gap-2 text-center">
+              <span className="text-2xl">📅</span>
+              <motion.button
+                onClick={() => setIsBookingOpen(true)}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: 0.35, duration: 0.5 }}
+                className="group relative mt-4 inline-flex w-fit items-center gap-3 rounded-full border border-transparent bg-dark/40 px-7 py-3 text-sm font-semibold  text-white/90 cursor-pointer"
               >
-                <span className="text-2xl">{option.icon}</span>
-                <p className="text-sm font-semibold text-white/80">
-                  {option.title}
-                </p>
-                <p className="text-sm text-white/60">{option.description}</p>
-              </div>
-            ))}
+                <span className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark opacity-80 blur" />
+                <span className="absolute inset-[1px] rounded-full bg-dark" />
+                <span className="relative">Book a Meeting</span>
+              </motion.button>
+              <p className="text-sm text-white/60">Schedule a 30-min call</p>
+            </div>
           </div>
         </motion.div>
 
@@ -463,6 +466,11 @@ const GetInTouch = () => {
           </div>
         </motion.form>
       </div>
+      <Modal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)}>
+        <div className=" w-[85vw] lg:w-[70vw] h-[80vh]">
+          <WpBooking />
+        </div>
+      </Modal>
     </section>
   );
 };
