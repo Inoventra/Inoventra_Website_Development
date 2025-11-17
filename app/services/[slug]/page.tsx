@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import GetInTouch from "@/app/sections/Home/GetInTouch";
 import ServiceDynamicIndex from "@/app/sections/Services";
 import { servicesData } from "@/app/utils/services";
@@ -7,6 +8,124 @@ import React from "react";
 interface PageProps {
   params: {
     slug: string;
+  };
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const service = servicesData.find((item) => item.slug === params.slug);
+
+  if (!service) {
+    return {
+      title: "Service Not Found - Inoventra",
+    };
+  }
+
+  const serviceTitle = service.title || service.heading;
+  const serviceDescription =
+    service.description ||
+    `Explore ${serviceTitle} from Inoventra. Professional ${service.heading.toLowerCase()} solutions tailored to your business needs.`;
+
+  const baseKeywords = [
+    service.heading.toLowerCase(),
+    serviceTitle?.toLowerCase() || "",
+    "Inoventra",
+    "technology solutions",
+    "digital transformation",
+    "business automation",
+  ];
+
+  if (service.slug === "engineering") {
+    baseKeywords.push(
+      "mobile app development",
+      "web development",
+      "software development",
+      "custom software",
+      "app development",
+      "web design"
+    );
+  } else if (service.slug === "consultancy") {
+    baseKeywords.push(
+      "data analytics",
+      "cloud solutions",
+      "artificial intelligence",
+      "AI consulting",
+      "digital marketing",
+      "cloud migration",
+      "business intelligence"
+    );
+  } else if (service.slug === "training") {
+    baseKeywords.push(
+      "technology training",
+      "professional development",
+      "corporate training",
+      "tech skills training",
+      "digital skills",
+      "workforce development"
+    );
+  }
+
+  const pageUrl = `https://Inoventra.com/services/${service.slug}`;
+
+  return {
+    title: `${serviceTitle} - Inoventra | ${service.heading}`,
+    description: serviceDescription,
+    keywords: baseKeywords.filter(Boolean),
+    authors: [{ name: "Inoventra Team" }],
+    creator: "Inoventra",
+    publisher: "Inoventra",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: pageUrl,
+      siteName: "Inoventra",
+      title: `${serviceTitle} - Inoventra | ${service.heading}`,
+      description: serviceDescription,
+      images: [
+        {
+          url: "https://Inoventra.com/images/homeseo.png",
+          width: 1200,
+          height: 630,
+          alt: `${serviceTitle} - Inoventra Services`,
+          type: "image/jpeg",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@Inoventra",
+      creator: "@Inoventra",
+      title: `${serviceTitle} - Inoventra | ${service.heading}`,
+      description: serviceDescription,
+      images: ["https://Inoventra.com/images/homeseo.png"],
+    },
+    alternates: {
+      canonical: pageUrl,
+    },
+    category: "Business Services",
+    classification: "Technology Consulting",
+    other: {
+      "theme-color": "#5257f6",
+      "color-scheme": "light",
+      "apple-mobile-web-app-capable": "yes",
+      "apple-mobile-web-app-status-bar-style": "default",
+      "apple-mobile-web-app-title": "Inoventra",
+      "application-name": "Inoventra",
+      "msapplication-TileColor": "#5257f6",
+      "msapplication-config": "/browserconfig.xml",
+    },
   };
 }
 
