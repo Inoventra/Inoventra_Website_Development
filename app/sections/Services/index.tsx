@@ -29,6 +29,13 @@ const ServiceDynamicIndex = ({
     (item) => item.slug !== service.slug
   );
 
+  const scrollToGetInTouch = () => {
+    const getInTouchSection = document.getElementById("contact");
+    if (getInTouchSection) {
+      getInTouchSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <section className="relative overflow-hidden bg-dark py-28 px-6 sm:px-10 lg:px-16 text-white">
       <div className="pointer-events-none absolute inset-0">
@@ -50,7 +57,7 @@ const ServiceDynamicIndex = ({
           )}
 
           <button
-            onClick={() => {}}
+            onClick={scrollToGetInTouch}
             className="inline-flex cursor-pointer mx-auto pt-4 items-center justify-center rounded-full bg-gradient-to-r from-purple-vibrant to-teal-blue px-8 py-3 text-base font-semibold text-white shadow-lg shadow-teal-blue/30 transition hover:shadow-purple-vibrant/40"
           >
             Start a project
@@ -254,7 +261,10 @@ const ServiceDynamicIndex = ({
               {callToAction}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-              <button className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-8 py-3 text-base font-semibold text-dark transition hover:bg-white/90">
+              <button
+                onClick={scrollToGetInTouch}
+                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-8 py-3 text-base font-semibold text-dark transition hover:bg-white/90"
+              >
                 Talk to our team
               </button>
             </div>
