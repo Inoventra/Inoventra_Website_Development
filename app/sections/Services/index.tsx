@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import type { ServiceContent } from "@/app/utils/services";
 import UnderlineIcon from "@/app/components/icons/UnderlineIcon";
 
@@ -45,23 +46,39 @@ const ServiceDynamicIndex = ({
       </div>
 
       <div className="relative z-10 mx-auto flex flex-col md:pt-6 gap-16">
-        <header className="space-y-8 text-center ">
-          {heading && <SectionBadge label={heading} />}
-          <h1 className="text-3xl font-bold leading-tight max-w-6xl text-center mx-auto text-white sm:text-4xl lg:text-5xl">
-            {title ?? heading}
-          </h1>
-          {description && (
-            <p className="mx-auto text-base max-w-5xl leading-relaxed  text-white/75">
-              {description}
-            </p>
-          )}
+        {/** Headers section */}
+        <header className="relative space-y-8 text-center overflow-hidden">
+          <div className="absolute inset-0 -z-10">
+            <Image
+              src="/images/service.jpg"
+              alt="Business meeting backdrop"
+              fill
+              className="object-cover "
+              priority
+            />
+            {/* Dark overlay for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/85 to-dark/90" />
+          </div>
 
-          <button
-            onClick={scrollToGetInTouch}
-            className="inline-flex cursor-pointer mx-auto pt-4 items-center justify-center rounded-full bg-gradient-to-r from-purple-vibrant to-teal-blue px-8 py-3 text-base font-semibold text-white shadow-lg shadow-teal-blue/30 transition hover:shadow-purple-vibrant/40"
-          >
-            Start a project
-          </button>
+          {/* Content */}
+          <div className="relative z-10 py-12 px-6 sm:px-10">
+            {heading && <SectionBadge label={heading} />}
+            <h1 className="text-3xl font-bold leading-tight max-w-6xl text-center mx-auto text-white sm:text-4xl lg:text-5xl mt-6">
+              {title ?? heading}
+            </h1>
+            {description && (
+              <p className="mx-auto text-base max-w-5xl leading-relaxed text-white/90 mt-4">
+                {description}
+              </p>
+            )}
+
+            <button
+              onClick={scrollToGetInTouch}
+              className="inline-flex cursor-pointer mx-auto my-6 items-center justify-center rounded-full bg-gradient-to-r from-purple-vibrant to-teal-blue px-8 py-3 text-base font-semibold text-white shadow-lg shadow-teal-blue/30 transition hover:shadow-purple-vibrant/40"
+            >
+              Start a project
+            </button>
+          </div>
         </header>
 
         {subsections?.length ? (
