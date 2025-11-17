@@ -4,12 +4,12 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const coreBeliefs = [
-  "A great idea deserves great execution",
-  "The right tools can change everything",
-  "Growth should be strategic, not accidental",
-  "Technology should empower, not complicate",
-  "Success comes from systems, not accidents",
-  "Every business deserves enterprise-level solutions",
+  "Partnering with clients to design and implement transformative digital strategies",
+  "Leveraging AI, cloud computing, and analytics to unlock operational efficiency",
+  "Building innovative, human-centred technologies that solve real-world problems",
+  "Identifying operational pain points and transforming them with tailored digital solutions",
+  "Digitising workflows, automating processes, and optimising decisions using AI, cloud, and analytics",
+  "Building tools and systems that help businesses operate seamlessly and grow sustainably",
 ];
 
 const OurStory = () => {
@@ -333,19 +333,18 @@ const OurStory = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <h2 className="text-xl font-semibold text-white sm:text-2xl">
-            Why We Exist
+            Our Purpose
           </h2>
           <p>
-            Every great business starts with an idea. But execution? That&apos;s
-            where most dreams fall apart. At Inoventra, we&apos;ve seen too many
-            entrepreneurs struggle—not because they lacked talent, but because
-            they didn&apos;t have the right systems, tools, or strategy to grow.
-            They had the vision, the drive, the passion; but without the right
-            foundation, their ideas stayed ideas. We built Inoventra to change
-            that. Our mission is simple: help businesses launch, build, sell,
-            and scale. Whether you&apos;re just starting out or ready to take
-            things to the next level, we provide the automation, strategy, and
-            digital solutions to turn your vision into reality.
+            At Inoventra, we exist to bridge the gap between technology and
+            business growth. We believe that digital transformation should be
+            accessible, practical, and impactful, not just a buzzword. Our
+            purpose is to empower businesses to operate smarter, scale faster,
+            and compete globally through innovative technology solutions
+            tailored to their unique needs. We exist to turn complex challenges
+            into digital opportunities, helping organisations harness the power
+            of data, automation, and the cloud to build sustainable success
+            stories.
           </p>
         </motion.div>
 
@@ -359,20 +358,21 @@ const OurStory = () => {
           <div className="space-y-3">
             <h3 className="text-xl font-semibold text-white">Our Mission</h3>
             <p className="text-sm text-white/70 sm:text-base">
-              We take businesses from zero to one. Whether you&apos;re an
-              entrepreneur with an idea or a company looking to scale, we
-              provide the strategy, software, sales, and systems needed to bring
-              your vision to life. We don&apos;t just offer services—we partner
-              with you to build, sell, and scale sustainably.
+              Our mission is to enable businesses to achieve digital excellence
+              by delivering intelligent, datadriven, and scalable solutions that
+              transform how they operate, engage customers, and drive value.
             </p>
           </div>
           <div className="space-y-3">
             <h3 className="text-xl font-semibold text-white">Our Vision</h3>
             <p className="text-sm text-white/70 sm:text-base">
-              To be the go-to digital growth partner for businesses, empowering
-              entrepreneurs with technology, automation, and scalable strategies
-              that drive long-term success. We envision a world where businesses
-              don&apos;t just survive in the digital age—they thrive.
+              To be a leading global technology solutions provider recognised
+              for innovation, integrity, and impact, transforming businesses
+              across Africa and the UK through technology that elevates people,
+              performance, and possibilities. We envision a future where
+              Inoventra stands as a trusted partner for digital transformation,
+              empowering organisations to thrive in an increasingly connected
+              and data-driven world.
             </p>
           </div>
         </motion.div>
@@ -384,7 +384,9 @@ const OurStory = () => {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.16 }}
         >
-          <h3 className="text-xl font-semibold text-white">Our Core Beliefs</h3>
+          <h3 className="text-xl font-semibold text-white">
+            How We Drive Impact
+          </h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {coreBeliefs.map((belief) => (
               <div
@@ -410,11 +412,10 @@ const OurStory = () => {
               Your Growth Partner
             </h3>
             <p className="text-sm text-white/70 sm:text-base">
-              Unlike agencies that focus on just one piece of the
-              puzzle—branding, software, or marketing—we connect the dots
-              between technology, sales, and growth. We take businesses from
-              idea to execution with a clear, data-driven approach that actually
-              works.
+              At our core, we’re committed to helping businesses move from
+              traditional operations to intelligent, future-ready enterprises.
+              At the heart of our mission is a simple goal: to help businesses
+              move from surviving to thriving through the power of innovation.
             </p>
           </div>
 

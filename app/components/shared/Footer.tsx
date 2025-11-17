@@ -9,6 +9,7 @@ import PhoneNoIcon from "../icons/PhoneNoIcon";
 import Image from "next/image";
 import { EMAIL_ADDRESS } from "@/app/utils/constants";
 import XIcon from "../icons/XIcon";
+import { useCallback } from "react";
 
 const ServicesLink = ({
   onClick,
@@ -19,7 +20,7 @@ const ServicesLink = ({
 }) => (
   <a
     onClick={onClick}
-    className="text-base text-white hover:text-white transition-colors"
+    className="text-base cursor-pointer text-white hover:text-white transition-colors"
   >
     {text}
   </a>
@@ -49,23 +50,26 @@ const Footer = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleService = () => {
-    if (pathname === "/") {
-      const servicesSection = document.getElementById("services");
-      if (servicesSection) {
-        const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
-        const elementTop = servicesSection.offsetTop - headerHeight;
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      if (pathname === "/") {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          const headerHeight = window.innerWidth >= 1024 ? 120 : 100;
+          const elementTop = section.offsetTop - headerHeight;
 
-        window.scrollTo({
-          top: elementTop,
-          behavior: "smooth",
-        });
+          window.scrollTo({
+            top: elementTop,
+            behavior: "smooth",
+          });
+        }
+      } else {
+        router.push("/");
+        sessionStorage.setItem("scrollToSection", sectionId);
       }
-    } else {
-      router.push("/");
-      sessionStorage.setItem("scrollToServices", "true");
-    }
-  };
+    },
+    [pathname, router]
+  );
 
   return (
     <footer className="bg-gradient-to-r from-purple-dark via-purple-dark to-purple-vibrant text-white">
@@ -121,26 +125,17 @@ const Footer = () => {
           <h4 className="text-xl font-bold">Services</h4>
           <div className="grid gap-4">
             <ServicesLink
-              onClick={handleService}
-              text="Digital Transformation"
+              onClick={() => scrollToSection("services")}
+              text="Engineering"
             />
             <ServicesLink
-              onClick={handleService}
-              text="Cloud Solutions & Infrastructure"
+              onClick={() => scrollToSection("services")}
+              text="Consultancy"
             />
             <ServicesLink
-              onClick={handleService}
-              text="Cyber Security & Data Protection"
+              onClick={() => scrollToSection("services")}
+              text="Training & Advisory"
             />
-            <ServicesLink
-              onClick={handleService}
-              text="IT Strategy & Advisory Services"
-            />
-            <ServicesLink
-              onClick={handleService}
-              text="Data Analytics & Business Intelligence"
-            />
-            <ServicesLink onClick={handleService} text="Web Development" />
           </div>
         </div>
       </div>

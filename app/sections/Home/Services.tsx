@@ -6,47 +6,49 @@ import { motion } from "framer-motion";
 const Services = () => {
   const services = [
     {
-      title: "AI Automation",
+      title: "Engineering",
+      excerpt: "Building Reliable, Scalable & Modern Digital Products",
       description:
-        "Streamline your workflows with intelligent automation solutions powered by cutting-edge AI technology.",
-      icon: "🤖",
+        "Our Engineering unit is dedicated to helping businesses transform ideas into powerful, real-world digital solutions. We design and develop products that are secure, user-friendly, and built for scale.",
+      icon: "☁️",
       gradient: "from-teal-blue via-blue-light to-purple-dark",
     },
     {
-      title: "Digital Marketing",
+      title: "Consultancy",
+      exceprt: "Driving Digital Transformation With Data & Technology",
       description:
-        "Boost your brand visibility and reach your target audience with data-driven digital marketing strategies.",
-      icon: "📈",
+        "Our Consultancy services help organisations unlock growth by making smarter, technologydriven decisions. We combine strategy, data, and innovation to position your business for longterm success.",
+      icon: "🤖",
       gradient: "from-purple-dark via-blue-light to-teal-blue",
     },
     {
-      title: "ICT Consulting",
+      title: "TRAINING & ADVISORY",
       description:
-        "Expert guidance on technology infrastructure, cloud migration, and digital transformation initiatives.",
+        "Our training programmes are designed with a deep understanding that every organisation has unique learning needs. That’s why we take a fully customised approach, tailoring each course to suit the specific audience, industry, and skill level involved.",
       icon: "💻",
       gradient: "from-blue-light via-teal-blue to-purple-dark",
     },
-    {
-      title: "Product Development",
-      description:
-        "From ideation to launch, we help you build innovative products that solve real-world problems.",
-      icon: "🚀",
-      gradient: "from-teal-blue via-purple-dark to-blue-light",
-    },
-    {
-      title: "Cloud Solutions",
-      description:
-        "Scalable cloud infrastructure and migration services to modernize your business operations.",
-      icon: "☁️",
-      gradient: "from-purple-dark via-teal-blue to-blue-light",
-    },
-    {
-      title: "DevOps & CI/CD",
-      description:
-        "Accelerate development cycles with automated pipelines and modern DevOps practices.",
-      icon: "⚙️",
-      gradient: "from-blue-light via-purple-dark to-teal-blue",
-    },
+    // {
+    //   title: "Product Development",
+    //   description:
+    //     "From ideation to launch, we help you build innovative products that solve real-world problems.",
+    //   icon: "🚀",
+    //   gradient: "from-teal-blue via-purple-dark to-blue-light",
+    // },
+    // {
+    //   title: "Cloud Solutions",
+    //   description:
+    //     "Scalable cloud infrastructure and migration services to modernize your business operations.",
+    //   icon: "☁️",
+    //   gradient: "from-purple-dark via-teal-blue to-blue-light",
+    // },
+    // {
+    //   title: "DevOps & CI/CD",
+    //   description:
+    //     "Accelerate development cycles with automated pipelines and modern DevOps practices.",
+    //   icon: "⚙️",
+    //   gradient: "from-blue-light via-purple-dark to-teal-blue",
+    // },
   ];
 
   return (
@@ -93,7 +95,7 @@ const Services = () => {
             }}
           >
             <span className="bg-gradient-to-r from-teal-blue via-blue-light to-purple-vibrant bg-clip-text text-transparent">
-              Comprehensive Solutions
+              Intelligent Solutions
             </span>
             <br />
             <span className="text-white">for Your Business</span>
@@ -105,8 +107,10 @@ const Services = () => {
               show: { opacity: 1, y: 0 },
             }}
           >
-            Transform your business with our suite of cutting-edge services
-            designed to drive growth and innovation.
+            Building the Future of African and UK Businesses through Intelligent
+            Technology. We partner with organisations to create modern digital
+            products, unlock data-driven insights, and develop the technical
+            capabilities needed in today’s fast-changing digital economy.
           </motion.p>
         </motion.div>
 
@@ -153,8 +157,8 @@ const Services = () => {
 
                 {/* Content */}
                 <div className="relative z-10">
-                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-light transition-colors">
-                    {service.title}
+                  <h3 className="text-2xl capitalize font-bold text-white mb-4 group-hover:text-blue-light transition-colors">
+                    {service.title?.toLowerCase()}
                   </h3>
                   <p className="text-white/70 leading-relaxed">
                     {service.description}
@@ -168,25 +172,11 @@ const Services = () => {
 
                 {/* Arrow indicator */}
                 <motion.div
-                  className="absolute bottom-8 right-8 text-white/40 group-hover:text-white transition-colors"
+                  className="  text-white/50 text-xs duration-300 transition-colors font-bold group-hover:text-white mt-4 ml-auto w-fit"
                   initial={{ x: 0 }}
                   whileHover={{ x: 4 }}
                 >
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5 12H19M19 12L12 5M19 12L12 19"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  Explore{" "}
                 </motion.div>
               </div>
             </motion.div>
