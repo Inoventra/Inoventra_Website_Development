@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const Services = () => {
   const services = [
@@ -12,6 +13,7 @@ const Services = () => {
         "Our Engineering unit is dedicated to helping businesses transform ideas into powerful, real-world digital solutions. We design and develop products that are secure, user-friendly, and built for scale.",
       icon: "☁️",
       gradient: "from-teal-blue via-blue-light to-purple-dark",
+      slug: "engineering",
     },
     {
       title: "Consultancy",
@@ -20,6 +22,7 @@ const Services = () => {
         "Our Consultancy services help organisations unlock growth by making smarter, technologydriven decisions. We combine strategy, data, and innovation to position your business for longterm success.",
       icon: "🤖",
       gradient: "from-purple-dark via-blue-light to-teal-blue",
+      slug: "consultancy",
     },
     {
       title: "TRAINING & ADVISORY",
@@ -27,6 +30,7 @@ const Services = () => {
         "Our training programmes are designed with a deep understanding that every organisation has unique learning needs. That’s why we take a fully customised approach, tailoring each course to suit the specific audience, industry, and skill level involved.",
       icon: "💻",
       gradient: "from-blue-light via-teal-blue to-purple-dark",
+      slug: "training",
     },
     // {
     //   title: "Product Development",
@@ -61,7 +65,6 @@ const Services = () => {
         <div className="absolute left-0 top-1/4 w-64 h-64 bg-teal-blue rounded-full blur-3xl" />
         <div className="absolute right-0 bottom-1/4 w-64 h-64 bg-purple-dark rounded-full blur-3xl" />
       </div>
-
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header Section */}
         <motion.div
@@ -140,7 +143,10 @@ const Services = () => {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
               {/* Card */}
-              <div className="relative h-full bg-navy-200/30 backdrop-blur-sm border border-white/10 rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-navy-200/40">
+              <Link
+                href={`/services/${service.slug}`}
+                className="relative h-full block bg-navy-200/30 backdrop-blur-sm border border-white/10 rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-navy-200/40"
+              >
                 {/* Gradient overlay on hover */}
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
@@ -178,7 +184,7 @@ const Services = () => {
                 >
                   Explore{" "}
                 </motion.div>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </motion.div>
