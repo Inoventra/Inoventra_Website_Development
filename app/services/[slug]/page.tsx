@@ -6,15 +6,16 @@ import { notFound } from "next/navigation";
 import React from "react";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const service = servicesData.find((item) => item.slug === params.slug);
+  const { slug } = await params;
+  const service = servicesData.find((item) => item.slug === slug);
 
   if (!service) {
     return {
@@ -129,8 +130,9 @@ export async function generateMetadata({
   };
 }
 
-const ServiceDynamicPage = ({ params }: PageProps) => {
-  const service = servicesData.find((item) => item.slug === params.slug);
+const ServiceDynamicPage = async ({ params }: PageProps) => {
+  const { slug } = await params;
+  const service = servicesData.find((item) => item.slug === slug);
 
   if (!service) {
     notFound();
