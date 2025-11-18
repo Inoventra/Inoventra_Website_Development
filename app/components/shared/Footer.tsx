@@ -10,6 +10,7 @@ import Image from "next/image";
 import { EMAIL_ADDRESS } from "@/app/utils/constants";
 import XIcon from "../icons/XIcon";
 import { useCallback } from "react";
+import Link from "next/link";
 
 const ServicesLink = ({
   onClick,
@@ -92,7 +93,15 @@ const Footer = () => {
       <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 lg:grid-cols-12">
         {/* Brand and CTA */}
         <div className="lg:col-span-6 flex flex-col gap-1 ">
-          <Image src="/images/icon.PNG" alt="" width={40} height={40} />
+          <Link
+            href="/"
+            className={`text-xl mb-2 flex items-center gap-2 font-bold text-white  pr-8 tracking-wide`}
+          >
+            <Image src="/images/icon.PNG" alt="" width={40} height={40} />
+            <span className="text-lg bg-gradient-to-b from-white  to-white/80 bg-clip-text text-transparent">
+              Inoventra
+            </span>
+          </Link>
 
           <p className="text-sm text-white ">
             Your partner for visibility, efficiency, and <br />

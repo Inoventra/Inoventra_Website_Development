@@ -74,15 +74,15 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-4 text-[34px] leading-tight text-white sm:text-[44px] lg:text-[64px]"
+          className="mb-4 text-3xl md:text-[34px] leading-tight text-white sm:text-[44px] lg:text-[64px]"
         >
           <span className="bg-gradient-to-r from-teal-blue via-blue-light to-purple-vibrant bg-clip-text font-extrabold text-transparent">
-            Taking Businesses
+            Reimagining Businesses
           </span>{" "}
-          <span className="font-extrabold">from</span>
+          <span className="font-extrabold"></span>
           <br />
           <span className="relative inline-block font-extrabold text-white">
-            Zero to One
+            Through Technology{" "}
             <span className="pointer-events-none absolute -bottom-2 left-0 right-0 mx-auto h-[10px] w-[96%] max-w-[520px] bg-gradient-to-r from-blue-light via-purple-dark to-teal-blue opacity-90 blur-[1px]" />
             <UnderlineIcon />
           </span>
@@ -92,7 +92,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.5 }}
-          className="mx-auto mb-8 max-w-3xl text-base text-white/70 sm:text-lg"
+          className="mx-auto mb-8 max-w-3xl text-base mt-4 text-white/70 sm:text-lg"
         >
           Your complete transformation partner: from ideation to market
           domination. We turn visionary ideas into industry-leading businesses.
@@ -119,7 +119,7 @@ const HeroSection = () => {
         </motion.button>
 
         <motion.div
-          className="relative mt-16 hidden w-full justify-center md:flex"
+          className="relative mt-8 w-full justify-center md:flex"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}

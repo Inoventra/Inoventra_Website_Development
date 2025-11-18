@@ -12,7 +12,6 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const isCareer = pathname === "/career";
 
   const scrollToSection = useCallback(
     (sectionId: string) => {
@@ -139,11 +138,12 @@ const Header = () => {
         <div className="flex gap-4 items-center justify-between w-full">
           <Link
             href="/"
-            className={`text-xl font-bold ${
-              isCareer ? "text-white-250" : "text-navy-800"
-            }  pr-8 tracking-wide`}
+            className={`text-xl flex items-center gap-2 font-bold text-white  pr-8 tracking-wide`}
           >
             <Image src="/images/icon.PNG" alt="" width={30} height={30} />
+            <span className="text-base bg-gradient-to-b from-white  to-white/80 bg-clip-text text-transparent">
+              Inoventra
+            </span>
           </Link>
 
           <div className="hidden lg:flex gap-10 items-center">
@@ -207,11 +207,15 @@ const Header = () => {
                 <PlusIcon color="#fff" />
               </span>
             </button>
+
             <Link
               href="/"
-              className={`text-xl w-fit font-bold pt-8  pr-8 tracking-wide`}
+              className={`text-xl w-fit flex items-center gap-2 font-bold pt-8  pr-8 tracking-wide`}
             >
               <Image src="/images/icon.PNG" alt="" width={30} height={30} />
+              <span className="text-base bg-gradient-to-b from-white  to-white/80 bg-clip-text text-transparent">
+                Inoventra
+              </span>
             </Link>
             <div className="grid gap-4 pt-8">
               {links.map((navL) => (
@@ -230,7 +234,7 @@ const Header = () => {
                   scrollToSection("contact");
                   setIsMobileMenuOpen(false);
                 }}
-                className="md:hidden cursor-pointer inline-flex bg-gradient-to-r from-teal-blue via-blue-light to-purple-dark p-[1px] rounded-full transition-transform hover:scale-105"
+                className="md:hidden cursor-pointer inline-flex bg-gradient-to-r from-teal-blue  to-purple-vibrant w-fit p-[1px] rounded-full transition-transform hover:scale-105"
               >
                 <span className="rounded-full bg-navy-900 px-6 py-2 text-xs font-bold uppercase text-white">
                   Get In Touch
