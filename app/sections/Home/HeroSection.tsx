@@ -94,8 +94,9 @@ const HeroSection = () => {
           transition={{ delay: 0.15, duration: 0.5 }}
           className="mx-auto mb-8 max-w-3xl text-base mt-4 text-white/70 sm:text-lg"
         >
-          Your complete transformation partner: from ideation to market
-          domination. We turn visionary ideas into industry-leading businesses.
+          Empowering businesses with smart, scalable digital solutions that
+          define the future. We transform ideas into powerful systems that drive
+          growth, efficiency, and long-term impact.
         </motion.p>
 
         <motion.button

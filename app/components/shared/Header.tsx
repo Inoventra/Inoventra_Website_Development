@@ -121,11 +121,11 @@ const Header = () => {
       href: "/",
       scrollToSectionId: "case-studies",
     },
-    {
-      name: "EXPLORE OUR SERVICES",
-      href: "/",
-      scrollToSectionId: "contact",
-    },
+    // {
+    //   name: "EXPLORE OUR SERVICES",
+    //   href: "/",
+    //   scrollToSectionId: "contact",
+    // },
   ];
 
   return (
@@ -146,7 +146,7 @@ const Header = () => {
             </span>
           </Link>
 
-          <div className="hidden lg:flex gap-10 items-center">
+          <div className="hidden lg:flex gap-16 items-center">
             {links.map((navL) => (
               <NavLink
                 key={navL?.name}
@@ -172,7 +172,7 @@ const Header = () => {
         <div className="lg:hidden ml-4">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="text-gray-500 hover:text-slate-600 focus:outline-none"
+            className="text-white focus:outline-none"
           >
             <HamburgerIcon isMobileMenuOpen={isMobileMenuOpen} />
           </button>
