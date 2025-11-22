@@ -5,43 +5,43 @@ import { motion } from "framer-motion";
 
 const stories = [
   {
-    label: "Meet Sarah Chen",
+    label: "Meet James Williams",
     icon: "👤",
-    title: "From Traditional to Digital",
+    title: "Turning Chaos Into Clarity",
     quote:
       "Running a 30-year-old family business, Sarah watched her market share decline as competitors went digital.",
     description:
-      "We transformed her operations with smart systems, bringing her traditional business into the digital age. Today, her revenue has tripled and customer satisfaction is at an all-time high.",
+      "James, an NHS operations manager, struggled with slow manual reporting and inconsistent data that delayed decision-making. We automated his reporting process with a cloud-based dashboard, giving him real-time insights and cutting reporting time from days to minutes.",
     gradient: "from-teal-blue via-blue-light to-purple-dark",
   },
   {
-    label: "Meet Mike Reynolds",
+    label: "Meet ALEXANDRA CLARK",
     icon: "🚀",
-    title: "Startup Dream to Reality",
+    title: "E-Commerce Lift-Off",
     quote:
       "A brilliant idea but no tech background. Mike had savings and passion, but struggled to turn his vision into reality.",
     description:
-      "We guided Mike from concept to launch, building his MVP and securing seed funding. His app now serves 50,000 active users.",
+      "Alexandra’s online fashion store kept crashing during peak sales, causing lost revenue and frustrated customers. We rebuilt her store for speed and stability, optimised mobile performance, and integrated analytics, tripling her online sales in three months.",
     gradient: "from-purple-dark via-blue-light to-teal-blue",
   },
   {
-    label: "Meet Team Innovate",
+    label: "MEET CHUKWUEMEKA OBI",
     icon: "🌐",
-    title: "Scaling Beyond Borders",
+    title: "Scaling a Growing Logistics Operation",
     quote:
       "A promising product but infrastructure that couldn't scale. They were losing customers due to performance issues.",
     description:
-      "We rebuilt their platform for scale, implemented global infrastructure, and now they serve millions of requests daily without a hiccup.",
+      "Chukwuemeka was expanding his delivery business across multiple cities, but lacked tracking, routing, and operational visibility. We built a centralised logistics system with real-time rider tracking, automated routing, and performance dashboards, enabling him to handle thousands of deliveries smoothly.",
     gradient: "from-blue-light via-purple-dark to-teal-blue",
   },
   {
-    label: "Meet Lisa Martinez",
+    label: "MEET AMARA OKAFOR",
     icon: "📈",
-    title: "Growth Breakthrough",
+    title: "Farming With Precision",
     quote:
       "Stuck at the same revenue for 3 years, Lisa's tech company had plateaued despite a great product.",
     description:
-      "Our data-driven growth strategy unlocked new markets and opportunities. Her company grew 150% in just 12 months.",
+      "Amara managed a large farm but relied on guesswork to plan production, leading to waste and unpredictable yields. We deployed IoT sensors, introduced predictive analytics, and digitised her inventory, helping her boost yield and cut waste significantly.",
     gradient: "from-teal-blue via-purple-dark to-blue-light",
   },
 ];
@@ -104,9 +104,9 @@ const CaseStudy = () => {
                   <h3 className="text-2xl font-semibold text-white sm:text-[26px]">
                     {story.title}
                   </h3>
-                  <blockquote className="text-sm italic text-white/70">
+                  {/* <blockquote className="text-sm italic text-white/70">
                     “{story.quote}”
-                  </blockquote>
+                  </blockquote> */}
                   <p className="text-sm text-white/60 sm:text-[15px]">
                     {story.description}
                   </p>
