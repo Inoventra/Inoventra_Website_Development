@@ -73,7 +73,8 @@ export async function generateMetadata({
     );
   }
 
-  const pageUrl = `https://Inoventra.com/services/${service.slug}`;
+  const pageUrl = `https://inoventra.co.uk/services/${service.slug}`;
+  const imageUrl = "https://inoventra.co.uk/images/homeseo.png";
 
   return {
     title: `${serviceTitle} - Inoventra | ${service.heading}`,
@@ -82,6 +83,7 @@ export async function generateMetadata({
     authors: [{ name: "Inoventra Team" }],
     creator: "Inoventra",
     publisher: "Inoventra",
+    metadataBase: new URL("https://inoventra.co.uk"),
     robots: {
       index: true,
       follow: true,
@@ -102,11 +104,11 @@ export async function generateMetadata({
       description: serviceDescription,
       images: [
         {
-          url: "https://Inoventra.com/images/homeseo.png",
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: `${serviceTitle} - Inoventra Services`,
-          type: "image/jpeg",
+          type: "image/png",
         },
       ],
     },
@@ -116,7 +118,7 @@ export async function generateMetadata({
       creator: "@Inoventra",
       title: `${serviceTitle} - Inoventra | ${service.heading}`,
       description: serviceDescription,
-      images: ["https://Inoventra.com/images/homeseo.png"],
+      images: [imageUrl],
     },
     alternates: {
       canonical: pageUrl,
@@ -144,8 +146,52 @@ const ServiceDynamicPage = async ({ params }: PageProps) => {
     notFound();
   }
 
+  const serviceTitle = service.title || service.heading;
+  const serviceDescription =
+    service.description ||
+    `Explore ${serviceTitle} from Inoventra. Professional ${service.heading.toLowerCase()} solutions tailored to your business needs.`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: serviceTitle,
+    description: serviceDescription,
+    provider: {
+      "@type": "Organization",
+      name: "Inoventra",
+      url: "https://inoventra.co.uk",
+      logo: "https://inoventra.co.uk/images/homeseo.png",
+      sameAs: [
+        "https://twitter.com/Inoventra",
+        "https://www.linkedin.com/company/inoventra",
+      ],
+    },
+    areaServed: [
+      {
+        "@type": "Country",
+        name: "United Kingdom",
+      },
+      {
+        "@type": "Country",
+        name: "Nigeria",
+      },
+    ],
+    serviceType: service.heading,
+    url: `https://inoventra.co.uk/services/${service.slug}`,
+    image: "https://inoventra.co.uk/images/homeseo.png",
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "GBP",
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ServiceDynamicIndex service={service} relatedServices={servicesData} />
       <GetInTouch />
     </>

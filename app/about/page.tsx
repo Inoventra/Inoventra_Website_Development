@@ -40,14 +40,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://Inoventra.com/about",
+    url: "https://inoventra.co.uk/about",
     siteName: "Inoventra",
     title: "About Us - Inoventra | Our Story, Mission & Vision",
     description:
       "Learn about Inoventra's mission to bridge technology and business growth. Discover our story, core values, and commitment to empowering businesses through AI automation, digital transformation, and innovative technology solutions.",
     images: [
       {
-        url: "https://Inoventra.com/images/homeseo.png",
+        url: "https://inoventra.co.uk/images/aboutseo.png",
         width: 1200,
         height: 630,
         alt: "About Inoventra - Technology Solutions Provider",
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
     title: "About Us - Inoventra | Our Story, Mission & Vision",
     description:
       "Learn about Inoventra's mission to bridge technology and business growth. Discover our story, core values, and commitment to empowering businesses through AI automation, digital transformation, and innovative technology solutions.",
-    images: ["https://Inoventra.com/images/homeseo.png"],
+    images: ["https://inoventra.co.uk/images/aboutseo.png"],
   },
   alternates: {
-    canonical: "https://Inoventra.com/about",
+    canonical: "https://inoventra.co.uk/about",
   },
   category: "Business Services",
   classification: "Technology Consulting",

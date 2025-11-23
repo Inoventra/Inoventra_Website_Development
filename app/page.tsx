@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://Inoventra.com",
+    url: "https://inoventra.co.uk",
     siteName: "Inoventra",
     title:
       "Inoventra - AI-Powered Growth Solutions | Efficiency Meets Visibility",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "Transform your business with Inoventra's AI automation, digital marketing, and ICT consulting. Cut costs, boost visibility, and scale sustainably with our innovative technology solutions.",
     images: [
       {
-        url: "https://Inoventra.com/images/homeseo.png",
+        url: "https://inoventra.co.uk/images/homeseo.png",
         width: 1200,
         height: 630,
         alt: "Inoventra - AI Automation & Digital Marketing Experts",
@@ -69,10 +69,10 @@ export const metadata: Metadata = {
       "Inoventra - AI-Powered Growth Solutions | Efficiency Meets Visibility",
     description:
       "Transform your business with Inoventra's AI automation, digital marketing, and ICT consulting. Cut costs, boost visibility, and scale sustainably with our innovative technology solutions.",
-    images: ["https://Inoventra.com/images/homeseo.png"],
+    images: ["https://inoventra.co.uk/images/homeseo.png"],
   },
   alternates: {
-    canonical: "https://Inoventra.com",
+    canonical: "https://inoventra.co.uk",
   },
   category: "Business Services",
   classification: "Technology Consulting",
