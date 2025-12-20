@@ -90,7 +90,7 @@ const Footer = () => {
         />
       </a>
 
-      <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 lg:grid-cols-12">
+      <div className="container mx-auto px-6 lg:px-8 py-12 grid gap-16 items-start lg:grid-cols-12">
         {/* Brand and CTA */}
         <div className="lg:col-span-6 flex flex-col gap-1 ">
           <Link
@@ -127,6 +127,23 @@ const Footer = () => {
               <p>+44 7923 830034</p>
             </div>
           </div>
+
+          <div className="mt-6 pt-6 border-t border-white/10">
+            <h5 className="text-sm font-semibold text-white/90 mb-3">
+              Business Address:
+            </h5>
+            <address className="text-sm text-white/80 not-italic leading-relaxed">
+              49 Jamaica Street
+              <br />
+              Liverpool, Merseyside,
+              <br />
+              England
+              <br />
+              L1 0AH
+              <br />
+              <span className="mt-2 block">Reg No. 16829845</span>
+            </address>
+          </div>
         </div>
 
         {/* Services */}
@@ -156,7 +173,7 @@ const Footer = () => {
             <p className="text-white">
               © {new Date().getFullYear()} Inoventra. All rights reserved.
             </p>
-            <p className="text-white/20 text-xs">
+            {/* <p className="text-white/20 text-xs">
               Engineered by{" "}
               <a
                 href="https://github.com/mr-chidex"
@@ -165,7 +182,7 @@ const Footer = () => {
               >
                 @mrchidex
               </a>
-            </p>
+            </p> */}
           </div>
           <div className="flex items-center gap-3">
             <SocialButton
