@@ -120,7 +120,7 @@ const HeroSection = () => {
         </motion.button>
 
         <motion.div
-          className="relative mt-8 w-full justify-center md:flex"
+          className="relative mt-8"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}

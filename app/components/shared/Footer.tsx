@@ -129,18 +129,8 @@ const Footer = () => {
           </div>
 
           <div className="mt-6 pt-6 border-t border-white/10">
-            <h5 className="text-sm font-semibold text-white/90 mb-3">
-              Business Address:
-            </h5>
-            <address className="text-sm text-white/80 not-italic leading-relaxed">
-              49 Jamaica Street
-              <br />
-              Liverpool, Merseyside,
-              <br />
-              England
-              <br />
-              L1 0AH
-              <br />
+            <address className="text-sm text-white not-italic leading-relaxed">
+              49 Jamaica Street, Liverpool, Merseyside, England, L1 0AH
               <span className="mt-2 block">Reg No. 16829845</span>
             </address>
           </div>
@@ -166,7 +156,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="max-w-[1198px] mx-auto px-4">
+      <div className="container mx-auto px-6 lg:px-8">
         <div className="h-px bg-black-200"></div>
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
